@@ -431,14 +431,19 @@ em{font-style:italic}
 
 /* ── 15. PIED DE PAGE — fin de bobine ─────────────────────────── */
 .footer{padding:clamp(4rem,3rem + 4vw,7rem) 0 calc(2rem);border-top:1px solid var(--line)}
-.roll{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:2rem}
-.roll dl{grid-column:span 3;display:flex;flex-direction:column;gap:.4rem}
-.roll dt{color:var(--fg-3)}
-.roll dd{color:var(--fg-2)}
-.roll dd a{color:var(--fg)}
-.fin{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-top:clamp(4rem,3rem + 4vw,7rem);padding-top:1rem;border-top:1px solid var(--line)}
-.fin .word{font-size:clamp(3rem,2rem + 6vw,8rem);font-weight:500;letter-spacing:-.06em;line-height:.8}
-@media (max-width:759px){ .roll dl{grid-column:span 6} }
+.credits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:2rem}
+.credits dl{grid-column:span 3;display:flex;flex-direction:column;gap:.4rem}
+.credits dt{color:var(--fg-3)}
+.credits dd{color:var(--fg-2)}
+.credits dd a{color:var(--fg)}
+.fin{margin-top:clamp(3rem,2rem + 4vw,6rem);padding-top:1rem;border-top:1px solid var(--line);overflow:hidden;container-type:inline-size}
+.fin .word{display:block;white-space:nowrap;font-size:12.6vw;font-size:17.4cqi;font-weight:500;letter-spacing:-.065em;line-height:.82;margin-left:-.05em;padding-bottom:.04em}
+.fin .word i{font-style:normal;color:var(--signal)}
+.base-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 2rem;margin-top:clamp(1.5rem,1rem + 1.5vw,2.5rem);padding-top:1.1rem;border-top:1px solid var(--line);color:var(--fg-3)}
+.base-links{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem}
+.base-links a{color:var(--fg)}
+.base-links a[aria-current="page"]{color:var(--signal)}
+@media (max-width:759px){ .credits dl{grid-column:span 6} }
 
 /* ── 16. DOCK TIMELINE (desktop) ──────────────────────────────── */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:95;height:var(--dock-h);display:none;grid-template-columns:auto 1fr auto;align-items:stretch;background:var(--bg);box-shadow:inset 0 1px 0 var(--line)}
