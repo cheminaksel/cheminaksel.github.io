@@ -69,11 +69,11 @@
     <div class="eyebrow mono" data-reveal="fade"><span>SEQ 02 / 03</span><span data-en="Field 01 — Web Development">Domaine 01 — Développement Web</span></div>
     <h1 class="title display" data-reveal="sweep">Dev <em>Web.</em></h1>
     <p class="intro lead muted" data-reveal="up" style="--i:1" data-en="Design and integration of responsive websites — from structured HTML/CSS code to faithful recreations of digital identities.">Conception et intégration de sites web responsives — du code structuré HTML/CSS à la recréation fidèle d'identités numériques.</p>
-    <dl class="meta-sheet" data-reveal="trim" style="--i:2">
-      <div><dt class="mono" data-en="Skills">Compétences</dt><dd data-en="HTML / CSS · JavaScript · PHP · Database">HTML / CSS · JavaScript · PHP · Base de données</dd></div>
-      <div><dt class="mono" data-en="Approach">Approche</dt><dd>Responsive Design · WordPress</dd></div>
-      <div><dt class="mono" data-en="Tools">Outils</dt><dd>HTML5 · CSS3 · JavaScript · PHP · WordPress · MySQL</dd></div>
-      <div><dt class="mono" data-en="Contents">Contenu</dt><dd data-en="3 projects">3 projets</dd></div>
+    <dl class="panels meta-panels" data-reveal="trim" style="--i:2">
+      <div class="panel"><dt class="panel-bar mono"><span class="id" data-en="Skills">Compétences</span></dt><dd data-en="HTML / CSS · JavaScript · PHP · Database">HTML / CSS · JavaScript · PHP · Base de données</dd></div>
+      <div class="panel"><dt class="panel-bar mono"><span class="id" data-en="Approach">Approche</span></dt><dd>Responsive Design · WordPress</dd></div>
+      <div class="panel"><dt class="panel-bar mono"><span class="id" data-en="Tools">Outils</span></dt><dd>HTML5 · CSS3 · JavaScript · PHP · WordPress · MySQL</dd></div>
+      <div class="panel"><dt class="panel-bar mono"><span class="id" data-en="Contents">Contenu</span></dt><dd data-en="3 projects">3 projets</dd></div>
     </dl>
   </div>
 </section>
@@ -87,77 +87,73 @@
       <div class="slate-tc mono"><span>HTML · CSS · JS · CMS</span></div>
     </header>
 
-    <!-- Projet 1 : Elden Ring -->
-    <article class="case" aria-labelledby="p1-title">
-      <div class="case-media" data-reveal="trim">
-        <div class="screen" data-slip="4">
-          <video src="elden-ring.mp4#t=0.1" data-autoplay muted loop playsinline preload="metadata" aria-label="Aperçu vidéo du site Elden Ring" data-en-aria="Video preview of the Elden Ring website"></video>
-          <div class="screen-hud mono" aria-hidden="true"><span>Elden Ring</span><span class="tc js-vtc">00:00:00:00</span></div>
-          <button class="screen-ctl" type="button">❚❚ Pause</button>
-          <div class="screen-bar" aria-hidden="true"><i></i></div>
+    <div class="panels case-panels">
+      <!-- Projet 1 : Elden Ring -->
+      <article class="panel case-panel" aria-labelledby="p1-title">
+        <div class="panel-bar mono"><span class="id" data-en="[ Project 01 / 03 ]">[ Projet 01 / 03 ]</span><span data-en="Static site">Site statique</span><span>2024</span></div>
+        <div class="case-grid">
+          <div class="screen" data-slip="4" data-reveal="trim">
+            <video src="elden-ring.mp4#t=0.1" data-autoplay muted loop playsinline preload="metadata" aria-label="Aperçu vidéo du site Elden Ring" data-en-aria="Video preview of the Elden Ring website"></video>
+            <div class="screen-hud mono" aria-hidden="true"><span>Elden Ring</span><span class="tc js-vtc">00:00:00:00</span></div>
+            <button class="screen-ctl" type="button">❚❚ Pause</button>
+            <div class="screen-bar" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="case-text" data-reveal="up">
+            <h3 class="h3" id="p1-title">Site Elden Ring <em>HTML &amp; CSS</em></h3>
+            <p data-en="A themed website about the game Elden Ring, built entirely in HTML and CSS. Immersive layout with a dark background, rounded golden cards, an embedded Spotify player and a sign-up form — all fully responsive.">Site thématique sur le jeu Elden Ring, réalisé entièrement en HTML et CSS. Mise en page immersive avec fond sombre, cartes dorées arrondies, intégration d'un player Spotify et d'un formulaire d'inscription — le tout en responsive design.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Flexbox</span><span class="tag">CSS Grid</span><span class="tag">Responsive</span><span class="tag" data-en="Spotify integration">Intégration Spotify</span></div>
+            <dl class="meta-rows">
+              <div><dt>Type</dt><dd data-en="Static site">Site statique</dd></div>
+              <div><dt data-en="Year">Année</dt><dd>2024</dd></div>
+            </dl>
+          </div>
         </div>
-      </div>
-      <div class="case-info" data-reveal="up">
-        <span class="mono muted" data-en="[ Project 01 / 03 ]">[ Projet 01 / 03 ]</span>
-        <h3 class="h3" id="p1-title">Site Elden Ring <em>HTML &amp; CSS</em></h3>
-        <p class="muted" data-en="A themed website about the game Elden Ring, built entirely in HTML and CSS. Immersive layout with a dark background, rounded golden cards, an embedded Spotify player and a sign-up form — all fully responsive.">Site thématique sur le jeu Elden Ring, réalisé entièrement en HTML et CSS. Mise en page immersive avec fond sombre, cartes dorées arrondies, intégration d'un player Spotify et d'un formulaire d'inscription — le tout en responsive design.</p>
-        <div class="tags">
-          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Flexbox</span><span class="tag">CSS Grid</span><span class="tag">Responsive</span><span class="tag" data-en="Spotify integration">Intégration Spotify</span>
-        </div>
-        <dl class="meta-rows">
-          <div><dt>Type</dt><dd data-en="Static site">Site statique</dd></div>
-          <div><dt data-en="Year">Année</dt><dd>2024</dd></div>
-        </dl>
-      </div>
-    </article>
+      </article>
 
-    <!-- Projet 2 : Fondation du Doute -->
-    <article class="case case--rev" aria-labelledby="p2-title">
-      <div class="case-media" data-reveal="trim">
-        <div class="screen" data-slip="4">
-          <video src="fondation-du-doute.mp4#t=0.1" data-autoplay muted loop playsinline preload="metadata" aria-label="Aperçu vidéo de la recréation du site de la Fondation du Doute" data-en-aria="Video preview of the Fondation du Doute website recreation"></video>
-          <div class="screen-hud mono" aria-hidden="true"><span>Fondation du Doute</span><span class="tc js-vtc">00:00:00:00</span></div>
-          <button class="screen-ctl" type="button">❚❚ Pause</button>
-          <div class="screen-bar" aria-hidden="true"><i></i></div>
+      <!-- Projet 2 : Fondation du Doute -->
+      <article class="panel case-panel is-rev" aria-labelledby="p2-title">
+        <div class="panel-bar mono"><span class="id" data-en="[ Project 02 / 03 ]">[ Projet 02 / 03 ]</span><span data-en="Site recreation">Recréation de site</span><span>fondation-du-doute.fr</span></div>
+        <div class="case-grid">
+          <div class="screen" data-slip="4" data-reveal="trim">
+            <video src="fondation-du-doute.mp4#t=0.1" data-autoplay muted loop playsinline preload="metadata" aria-label="Aperçu vidéo de la recréation du site de la Fondation du Doute" data-en-aria="Video preview of the Fondation du Doute website recreation"></video>
+            <div class="screen-hud mono" aria-hidden="true"><span>Fondation du Doute</span><span class="tc js-vtc">00:00:00:00</span></div>
+            <button class="screen-ctl" type="button">❚❚ Pause</button>
+            <div class="screen-bar" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="case-text" data-reveal="up">
+            <h3 class="h3" id="p2-title">Fondation <em>du Doute</em></h3>
+            <p data-en="A faithful recreation of the website of the Fondation du Doute in Blois — a contemporary art venue dedicated to the work of Ben. Respecting the original brand guidelines (typography, beige and gold tones, editorial grid), with dynamic content integration and a fully responsive adaptation.">Recréation fidèle du site web de la Fondation du Doute à Blois — lieu d'art contemporain dédié à l'œuvre de Ben. Respect de la charte graphique originale (typographie, tons beige et doré, grille éditoriale), intégration de contenus dynamiques et adaptation responsive complète.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag" data-en="Integration">Intégration</span><span class="tag" data-en="Brand guidelines">Charte graphique</span><span class="tag">Responsive</span></div>
+            <dl class="meta-rows">
+              <div><dt>Type</dt><dd data-en="Site recreation">Recréation de site</dd></div>
+              <div><dt data-en="Reference">Référence</dt><dd>fondation-du-doute.fr</dd></div>
+            </dl>
+          </div>
         </div>
-      </div>
-      <div class="case-info" data-reveal="up">
-        <span class="mono muted" data-en="[ Project 02 / 03 ]">[ Projet 02 / 03 ]</span>
-        <h3 class="h3" id="p2-title">Fondation <em>du Doute</em></h3>
-        <p class="muted" data-en="A faithful recreation of the website of the Fondation du Doute in Blois — a contemporary art venue dedicated to the work of Ben. Respecting the original brand guidelines (typography, beige and gold tones, editorial grid), with dynamic content integration and a fully responsive adaptation.">Recréation fidèle du site web de la Fondation du Doute à Blois — lieu d'art contemporain dédié à l'œuvre de Ben. Respect de la charte graphique originale (typographie, tons beige et doré, grille éditoriale), intégration de contenus dynamiques et adaptation responsive complète.</p>
-        <div class="tags">
-          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag" data-en="Integration">Intégration</span><span class="tag" data-en="Brand guidelines">Charte graphique</span><span class="tag">Responsive</span>
-        </div>
-        <dl class="meta-rows">
-          <div><dt>Type</dt><dd data-en="Site recreation">Recréation de site</dd></div>
-          <div><dt data-en="Reference">Référence</dt><dd>fondation-du-doute.fr</dd></div>
-        </dl>
-      </div>
-    </article>
+      </article>
 
-    <!-- Projet 3 : Cap'Ciné -->
-    <article class="case" aria-labelledby="p3-title">
-      <div class="case-media" data-reveal="trim">
-        <div class="screen" data-slip="4">
-          <video src="cap-ciné.mp4#t=0.1" data-autoplay muted loop playsinline preload="metadata" aria-label="Aperçu vidéo de la recréation du site Cap'Ciné" data-en-aria="Video preview of the Cap'Ciné website recreation"></video>
-          <div class="screen-hud mono" aria-hidden="true"><span>Cap'Ciné</span><span class="tc js-vtc">00:00:00:00</span></div>
-          <button class="screen-ctl" type="button">❚❚ Pause</button>
-          <div class="screen-bar" aria-hidden="true"><i></i></div>
+      <!-- Projet 3 : Cap'Ciné -->
+      <article class="panel case-panel" aria-labelledby="p3-title">
+        <div class="panel-bar mono"><span class="id" data-en="[ Project 03 / 03 ]">[ Projet 03 / 03 ]</span><span data-en="Site recreation">Recréation de site</span><span>2026</span></div>
+        <div class="case-grid">
+          <div class="screen" data-slip="4" data-reveal="trim">
+            <video src="cap-ciné.mp4#t=0.1" data-autoplay muted loop playsinline preload="metadata" aria-label="Aperçu vidéo de la recréation du site Cap'Ciné" data-en-aria="Video preview of the Cap'Ciné website recreation"></video>
+            <div class="screen-hud mono" aria-hidden="true"><span>Cap'Ciné</span><span class="tc js-vtc">00:00:00:00</span></div>
+            <button class="screen-ctl" type="button">❚❚ Pause</button>
+            <div class="screen-bar" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="case-text" data-reveal="up">
+            <h3 class="h3" id="p3-title" data-en="Cinema website &lt;em&gt;WordPress and CMS&lt;/em&gt;">Site Cinéma <em>Wordpress et CMS</em></h3>
+            <p data-en="A recreation of the Cap'Ciné website, integrating WordPress and a custom CMS. Responsive design and performance optimisation.">Recréation du site web de Cap'Ciné, intégrant WordPress et un CMS personnalisé. Conception responsive et optimisation pour les performances.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag" data-en="Integration">Intégration</span><span class="tag" data-en="Brand guidelines">Charte graphique</span><span class="tag">Responsive</span></div>
+            <dl class="meta-rows">
+              <div><dt>Type</dt><dd data-en="Site recreation">Recréation de site</dd></div>
+              <div><dt data-en="Year">Année</dt><dd>2026</dd></div>
+            </dl>
+          </div>
         </div>
-      </div>
-      <div class="case-info" data-reveal="up">
-        <span class="mono muted" data-en="[ Project 03 / 03 ]">[ Projet 03 / 03 ]</span>
-        <h3 class="h3" id="p3-title" data-en="Cinema website &lt;em&gt;WordPress and CMS&lt;/em&gt;">Site Cinéma <em>Wordpress et CMS</em></h3>
-        <p class="muted" data-en="A recreation of the Cap'Ciné website, integrating WordPress and a custom CMS. Responsive design and performance optimisation.">Recréation du site web de Cap'Ciné, intégrant WordPress et un CMS personnalisé. Conception responsive et optimisation pour les performances.</p>
-        <div class="tags">
-          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag" data-en="Integration">Intégration</span><span class="tag" data-en="Brand guidelines">Charte graphique</span><span class="tag">Responsive</span>
-        </div>
-        <dl class="meta-rows">
-          <div><dt>Type</dt><dd data-en="Site recreation">Recréation de site</dd></div>
-          <div><dt data-en="Year">Année</dt><dd>2026</dd></div>
-        </dl>
-      </div>
-    </article>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -170,61 +166,70 @@
       <div class="slate-tc mono"><span data-en="Technical stack">Stack technique</span><span data-en="4 areas">4 domaines</span></div>
     </header>
 
-    <div class="meters">
-      <div class="meter">
-        <span class="mono">01</span><span class="meter-name">HTML / CSS</span>
-        <p class="meter-desc" data-en="Semantic structure, Flexbox, Grid, CSS animations and transitions.">Structure sémantique, Flexbox, Grid, animations et transitions CSS.</p>
-        <div class="meter-bar" data-value="88" role="img" aria-label="88 %"><i></i></div>
-        <span class="meter-val mono">88 %</span>
+    <div class="panels meter-panels">
+      <div class="panel">
+        <div class="panel-bar mono"><span class="id">A1 · 01</span><span class="grow"></span><span class="meter-val">88 %</span></div>
+        <div class="meter">
+          <span class="mono">01</span><span class="meter-name">HTML / CSS</span>
+          <p class="meter-desc" data-en="Semantic structure, Flexbox, Grid, CSS animations and transitions.">Structure sémantique, Flexbox, Grid, animations et transitions CSS.</p>
+          <div class="meter-bar" data-value="88" role="img" aria-label="88 %"><i></i></div>
+        </div>
       </div>
-      <div class="meter">
-        <span class="mono">02</span><span class="meter-name">JavaScript</span>
-        <p class="meter-desc" data-en="DOM interactions, events, fetch API, dynamic content manipulation.">Interactions DOM, events, fetch API, manipulation dynamique de contenu.</p>
-        <div class="meter-bar" data-value="42" role="img" aria-label="42 %"><i></i></div>
-        <span class="meter-val mono">42 %</span>
+      <div class="panel">
+        <div class="panel-bar mono"><span class="id">A1 · 02</span><span class="grow"></span><span class="meter-val">42 %</span></div>
+        <div class="meter">
+          <span class="mono">02</span><span class="meter-name">JavaScript</span>
+          <p class="meter-desc" data-en="DOM interactions, events, fetch API, dynamic content manipulation.">Interactions DOM, events, fetch API, manipulation dynamique de contenu.</p>
+          <div class="meter-bar" data-value="42" role="img" aria-label="42 %"><i></i></div>
+        </div>
       </div>
-      <div class="meter">
-        <span class="mono">03</span><span class="meter-name">PHP / BDD</span>
-        <p class="meter-desc" data-en="Server-side logic, MySQL, SQL queries, forms and sessions.">Logique serveur, MySQL, requêtes SQL, formulaires et sessions.</p>
-        <div class="meter-bar" data-value="32" role="img" aria-label="32 %"><i></i></div>
-        <span class="meter-val mono">32 %</span>
+      <div class="panel">
+        <div class="panel-bar mono"><span class="id">A1 · 03</span><span class="grow"></span><span class="meter-val">32 %</span></div>
+        <div class="meter">
+          <span class="mono">03</span><span class="meter-name">PHP / BDD</span>
+          <p class="meter-desc" data-en="Server-side logic, MySQL, SQL queries, forms and sessions.">Logique serveur, MySQL, requêtes SQL, formulaires et sessions.</p>
+          <div class="meter-bar" data-value="32" role="img" aria-label="32 %"><i></i></div>
+        </div>
       </div>
-      <div class="meter">
-        <span class="mono">04</span><span class="meter-name">Responsive</span>
-        <p class="meter-desc" data-en="Media queries, mobile-first approach, multi-device testing.">Media queries, approche mobile-first, tests multi-device.</p>
-        <div class="meter-bar" data-value="85" role="img" aria-label="85 %"><i></i></div>
-        <span class="meter-val mono">85 %</span>
+      <div class="panel">
+        <div class="panel-bar mono"><span class="id">A1 · 04</span><span class="grow"></span><span class="meter-val">85 %</span></div>
+        <div class="meter">
+          <span class="mono">04</span><span class="meter-name">Responsive</span>
+          <p class="meter-desc" data-en="Media queries, mobile-first approach, multi-device testing.">Media queries, approche mobile-first, tests multi-device.</p>
+          <div class="meter-bar" data-value="85" role="img" aria-label="85 %"><i></i></div>
+        </div>
       </div>
-    </div>
-
-    <div class="tags" style="margin-top:clamp(3rem,2rem + 3vw,5rem);align-items:center" data-reveal="up">
-      <span class="mono faint" style="margin-right:.75rem" data-en="[ Tools ]">[ Outils ]</span>
-      <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">WordPress</span>
+      <div class="panel" style="grid-column:1 / -1">
+        <div class="panel-bar mono"><span class="id" data-en="[ Tools ]">[ Outils ]</span><span class="grow"></span><span>HTML5 · CSS3 · JavaScript · PHP · WordPress</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
+<!-- CONTACT + SÉQUENCE SUIVANTE -->
 <section class="block" id="contact" data-seq="Contact">
-  <div class="wrap cta-strip">
-    <h2 class="h2" data-reveal="sweep" data-en="Let's work&lt;br&gt;together.">Travaillons<br>ensemble.</h2>
-    <div class="side" data-reveal="up" style="--i:1">
-      <span class="status" data-en="Available for an internship">Disponible pour un stage</span>
-      <div class="hero-ctas">
-        <a class="btn btn--solid" href="index.html#contact" data-slate="Contact"><span class="roll" data-en="Get in touch ↗">Me contacter ↗</span></a>
-        <a class="btn" href="index.html#projets" data-slate="Projets"><span class="roll" data-en="All projects">Tous les projets</span></a>
+  <div class="wrap">
+    <div class="panels outro">
+      <div class="panel">
+        <div class="panel-bar mono"><span class="id">Contact</span><span class="status" data-en="Available for an internship">Disponible pour un stage</span></div>
+        <div class="panel-body">
+          <h2 class="h2" data-reveal="sweep" data-en="Let's work&lt;br&gt;together.">Travaillons<br>ensemble.</h2>
+          <div class="hero-ctas">
+            <a class="btn btn--solid" href="index.html#contact" data-slate="Contact"><span class="roll" data-en="Get in touch ↗">Me contacter ↗</span></a>
+            <a class="btn" href="index.html#projets" data-slate="Projets"><span class="roll" data-en="All projects">Tous les projets</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-bar mono"><span class="id" data-en="Next sequence">Séquence suivante</span><span>SEQ 03 / 03</span></div>
+        <a class="next-link" href="medias.html" data-slate="Photos &amp; Clips">
+          <span class="mono muted" data-en="Video/Photos · Editing · Motion Design">Vidéo/Photos · Montage · Motion Design</span>
+          <span class="big"><span data-en="Photos &amp; Clips">Photos et Clips</span> <span class="arr" aria-hidden="true">→</span></span>
+        </a>
       </div>
     </div>
   </div>
 </section>
-
-<a class="next" href="medias.html" data-slate="Photos &amp; Clips">
-  <div class="wrap">
-    <span class="mono"><span data-en="Next sequence">Séquence suivante</span><span>SEQ 03 / 03</span></span>
-    <span class="display" style="display:block"><span data-en="Photos &amp; Clips">Photos et Clips</span> <span class="arr" aria-hidden="true">→</span></span>
-  </div>
-  <span class="next-bar" aria-hidden="true"></span>
-</a>
 
 </main>
 

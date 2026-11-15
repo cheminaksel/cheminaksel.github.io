@@ -101,6 +101,7 @@
       updateSections(y);
       updateSlips();
       updateShuttle(y);
+      checkPending();
     });
   }
   addEventListener('scroll', onScroll, { passive: true });
@@ -314,19 +315,34 @@
   const DECODE_SEL = '.panel-bar > span, .props dt, .slate-meta span, .slate-tc span, .clip-num span, .prop dd, .eyebrow span, .tl-year, .meta-sheet dt, .meter-val, .poster-cap .h4 .mono';
   const decodeTargets = () => $$(DECODE_SEL).filter((el) => !el.children.length);
 
-  /* ── Apparitions au scroll ─────────────────────────────────── */
+  /* ── Apparitions au scroll ─────────────────────────────────────
+     Deux mécanismes : IntersectionObserver, plus un filet de sécurité
+     à chaque frame de scroll (checkPending). Un élément ne peut donc
+     jamais rester masqué alors qu'il est à l'écran. */
+  const pending = new Set();
+  function reveal(el) {
+    if (!pending.has(el)) return;
+    pending.delete(el);
+    revealIO.unobserve(el);
+    if (el.dataset.reveal === 'sweep') sweep(el, (parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0) * 90);
+    else if (el.matches(DECODE_SEL) && !el.hasAttribute('data-reveal')) decode(el);
+    else el.classList.add('is-in');
+  }
   const revealIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      revealIO.unobserve(el);
-      if (el.dataset.reveal === 'sweep') sweep(el, (parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0) * 90);
-      else if (el.matches(DECODE_SEL) && !el.hasAttribute('data-reveal')) decode(el);
-      else el.classList.add('is-in');
+    entries.forEach((e) => { if (e.isIntersecting) reveal(e.target); });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });   // seuil 0 : les éléments masqués par clip-path gardent 1 px visible
+  function track(el) { pending.add(el); revealIO.observe(el); }
+  $$('[data-reveal], .meter, .slate').forEach(track);
+  decodeTargets().filter((el) => !el.closest('.hero')).forEach(track);
+  function checkPending() {
+    if (!pending.size) return;
+    const limit = innerHeight * 0.95;
+    pending.forEach((el) => {
+      if (el.closest('.is-hidden')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < limit && r.bottom > 0 && (r.height || r.width)) reveal(el);
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-  $$('[data-reveal], .meter, .slate').forEach((el) => revealIO.observe(el));
-  decodeTargets().filter((el) => !el.closest('.hero')).forEach((el) => revealIO.observe(el));
+  }
 
   /* ── ROLL : libellés qui roulent au survol ─────────────────── */
   function wrapRolls() {
@@ -683,6 +699,7 @@
 
   /* ── Démarrage ─────────────────────────────────────────────── */
   measure(); onScroll();
-  addEventListener('load', () => { measure(); onScroll(); });
+  setTimeout(checkPending, 400);
+  addEventListener('load', () => { measure(); onScroll(); checkPending(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); onScroll(); });
 })();
