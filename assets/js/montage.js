@@ -311,7 +311,7 @@
       }
     }, 1000 / FPS);
   }
-  const DECODE_SEL = '.slate-meta span, .slate-tc span, .clip-num span, .prop dd, .eyebrow span, .tl-year, .meta-sheet dt, .meter-val, .poster-cap .h4 .mono';
+  const DECODE_SEL = '.panel-bar > span, .props dt, .slate-meta span, .slate-tc span, .clip-num span, .prop dd, .eyebrow span, .tl-year, .meta-sheet dt, .meter-val, .poster-cap .h4 .mono';
   const decodeTargets = () => $$(DECODE_SEL).filter((el) => !el.children.length);
 
   /* ── Apparitions au scroll ─────────────────────────────────── */
@@ -469,6 +469,22 @@
       v.addEventListener('play', label); v.addEventListener('pause', label);
       document.addEventListener('langchange', label);
       label();
+    }
+  });
+
+  /* ── Vignettes vidéo du chutier : lecture au survol ─────────── */
+  $$('video[data-hoverplay]').forEach((v) => {
+    v.muted = true; v.loop = true; v.playsInline = true;
+    const cell = v.closest('.cell');
+    const tc = cell && $('.js-vtc', cell);
+    if (tc) v.addEventListener('timeupdate', () => { tc.textContent = timecode(v.currentTime); });
+    if (finePointer && cell) {
+      cell.addEventListener('pointerenter', () => { if (!reduced) v.play().catch(() => {}); });
+      cell.addEventListener('pointerleave', () => { v.pause(); });
+      cell.addEventListener('focus', () => { if (!reduced) v.play().catch(() => {}); });
+      cell.addEventListener('blur', () => v.pause());
+    } else {
+      videoIO.observe(v);   // écrans tactiles : lecture quand la vignette est visible
     }
   });
 

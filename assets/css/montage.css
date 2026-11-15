@@ -39,7 +39,7 @@
   /* espacements (base 4) */
   --s-1:.25rem; --s-2:.5rem; --s-3:.75rem; --s-4:1rem; --s-5:1.5rem;
   --s-6:2rem; --s-7:3rem; --s-8:4rem; --s-9:6rem; --s-10:8rem; --s-11:12rem;
-  --section:clamp(5rem,3.5rem + 6vw,9.5rem);
+  --section:clamp(3.5rem,2.5rem + 3.5vw,6.5rem);
 
   /* grille éditoriale 12 colonnes */
   --pad-x:clamp(1rem,.4rem + 3.2vw,3.5rem);
@@ -213,18 +213,18 @@ em{font-style:italic}
 @media (min-width:1024px){ .sheet,.progress{display:none} }
 
 /* ── 8. EN-TÊTE DE SÉQUENCE (claquette) ───────────────────────── */
-.slate{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:end;padding-top:var(--s-4);border-top:1px solid var(--line-2);margin-bottom:clamp(2.5rem,2rem + 3vw,5rem)}
-.slate-meta{grid-column:1 / span 3;display:flex;flex-direction:column;gap:.35rem;color:var(--fg-2);align-self:start}
+.slate{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:.75rem;align-items:end;padding-top:var(--s-4);border-top:1px solid var(--line-2);margin-bottom:clamp(1.5rem,1rem + 1.6vw,2.5rem)}
+.slate-meta{grid-column:10 / span 3;grid-row:1;justify-self:end;text-align:right;display:flex;flex-direction:column;gap:.35rem;color:var(--fg-2);align-self:start}
 .slate-meta .seq{color:var(--fg)}
-.slate-title{grid-column:4 / span 7}
-.slate-title .line{display:block}
-.slate-tc{grid-column:11 / span 2;justify-self:end;text-align:right;color:var(--fg-3);align-self:start;display:flex;flex-direction:column;gap:.35rem}
+.slate-title{grid-column:1 / span 9;grid-row:1 / span 2}
+.slate-title .line{display:inline}
+.slate-tc{grid-column:10 / span 3;grid-row:2;justify-self:end;text-align:right;color:var(--fg-3);align-self:end;display:flex;flex-direction:column;gap:.35rem}
 .slate-tc span:first-child{color:var(--fg-2)}
 @media (max-width:759px){
-  .slate{grid-template-columns:1fr 1fr;row-gap:1.5rem}
-  .slate-meta{grid-column:1}
-  .slate-tc{grid-column:2}
-  .slate-title{grid-column:1 / -1;order:3}
+  .slate{grid-template-columns:1fr 1fr;row-gap:1.25rem}
+  .slate-meta{grid-column:1;grid-row:1;justify-self:start;text-align:left}
+  .slate-tc{grid-column:2;grid-row:1;align-self:start}
+  .slate-title{grid-column:1 / -1;grid-row:2}
 }
 
 /* ── 9. HERO — moniteur programme ─────────────────────────────── */
@@ -281,70 +281,96 @@ em{font-style:italic}
 .track-run span::after{content:"";width:2.5rem;height:.4rem;border-radius:1px;background:var(--bg-4)}
 @keyframes run{to{transform:translateX(-50%)}}
 
-/* ── 11. PLANS / PROJETS (accueil) ────────────────────────────── */
-.reel{display:flex;flex-direction:column;gap:clamp(5rem,3rem + 8vw,11rem)}
-.clip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:end;color:inherit}
-.clip-media{grid-column:1 / span 8;position:relative;aspect-ratio:16 / 10;background:var(--bg-2);overflow:hidden;border-radius:var(--radius);cursor:ew-resize}
-.clip-info{grid-column:9 / span 4;display:flex;flex-direction:column;gap:1.25rem;padding-bottom:.25rem}
-.clip--rev .clip-media{grid-column:5 / span 8;order:2}
-.clip--rev .clip-info{grid-column:1 / span 4;order:1}
-.clip--mid .clip-media{grid-column:2 / span 8}
-.clip--mid .clip-info{grid-column:10 / span 3}
-.clip-num{display:flex;justify-content:space-between;color:var(--fg-2);border-top:1px solid var(--line-2);padding-top:.75rem}
-.clip-title{font-size:var(--t-h3);font-weight:500;letter-spacing:-.04em;line-height:.95}
-.clip-title span{background:linear-gradient(var(--signal),var(--signal)) 0 92%/0 .06em no-repeat;transition:background-size var(--d-slow) var(--ease-cut)}
-.clip:hover .clip-title span,.clip:focus-visible .clip-title span{background-size:100% .06em}
-.clip-desc{color:var(--fg-2);max-width:30em}
-.clip-cta{display:inline-flex;align-items:center;gap:.6rem;color:var(--fg)}
-.clip-cta .arr{transition:transform var(--d-base) var(--ease-out)}
-.clip:hover .clip-cta .arr{transform:translateX(.3rem)}
-.clip:focus-visible{outline:none}
-.clip:focus-visible .clip-media{outline:2px solid var(--signal);outline-offset:4px}
+/* ── 11. PANNEAUX — l'interface d'un logiciel de montage ─────────
+   Les contenus vivent dans des panneaux serrés, séparés par des filets
+   de 1 px (comme les fenêtres d'un banc de montage) : pas d'îlots
+   perdus dans le vide, le travail est montré d'un seul coup d'œil. */
+.panels{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.panel{background:var(--bg-2);min-width:0}
+.panel-bar{display:flex;align-items:center;gap:1.5rem;min-height:2.5rem;padding:.55rem var(--panel-pad);border-bottom:1px solid var(--line);color:var(--fg-3);white-space:nowrap;overflow:hidden}
+.panel-bar .id{color:var(--fg);display:inline-flex;align-items:center;gap:.6rem}
+.panel-bar .id::before{content:"";width:.5rem;height:.5rem;border-radius:1px;background:var(--signal)}
+.panel-bar .grow{flex:1}
+.panel-bar a{color:var(--fg);display:inline-flex;align-items:center;gap:.5rem;transition:color var(--d-fast)}
+.panel-bar a:hover{color:var(--signal)}
+.panel-bar>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.panel-bar a{flex:none;margin-left:auto}
+@media (max-width:1023px){ .panel-bar>span:not(.id){display:none} }
+:root{--panel-pad:clamp(1rem,.6rem + 1.4vw,2rem)}
 
-/* média de plan : images empilées ou vidéo, pilotées au survol (scrub) */
-.frames{position:absolute;inset:0}
-.frames img{position:absolute;inset:clamp(2.25rem,1.5rem + 2vw,3.5rem) 1rem;width:calc(100% - 2rem);height:calc(100% - 2 * clamp(2.25rem,1.5rem + 2vw,3.5rem));object-fit:contain;opacity:0;transition:opacity 120ms linear}
-.frames img.is-on{opacity:1}
-.clip-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.clip-hud{position:absolute;inset:auto .75rem .75rem;display:flex;justify-content:space-between;gap:1rem;color:var(--fg);pointer-events:none;mix-blend-mode:difference}
-.clip-hud-top{position:absolute;inset:.75rem .75rem auto;display:flex;justify-content:space-between;color:var(--fg);pointer-events:none;mix-blend-mode:difference}
-.clip-head{position:absolute;top:0;bottom:0;left:0;width:1px;background:var(--signal);opacity:0;transform:translateX(var(--x,0px));transition:opacity var(--d-fast);pointer-events:none}
-.clip-media:hover .clip-head{opacity:1}
-.clip-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--signal);transform-origin:left;transform:scaleX(var(--r,0));opacity:.9;pointer-events:none}
+/* Projet = un panneau : barre d'infos, tête éditoriale, bande de plans */
+.project-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:end;padding:clamp(1.5rem,1rem + 2vw,2.75rem) var(--panel-pad) clamp(1.25rem,1rem + 1vw,2rem)}
+.project-title{grid-column:1 / span 7;font-size:clamp(2.6rem,1.4rem + 4.6vw,6.25rem);font-weight:500;letter-spacing:-.05em;line-height:.9}
+.project-title a{background:linear-gradient(var(--signal),var(--signal)) 0 94%/0 .055em no-repeat;transition:background-size var(--d-slow) var(--ease-cut)}
+.project:hover .project-title a,.project-title a:focus-visible{background-size:100% .055em}
+.project-side{grid-column:8 / span 5;display:flex;flex-direction:column;gap:1rem}
+.project-side p{color:var(--fg-2);max-width:34em}
+@media (max-width:1023px){ .project-title,.project-side{grid-column:1 / -1} .project-side{margin-top:1.25rem} }
 
+/* Bande de plans : toutes les œuvres visibles en même temps */
+.strip{display:grid;gap:.5rem;padding:0 var(--panel-pad) var(--panel-pad)}
+.strip--posters{grid-template-columns:repeat(6,minmax(0,1fr))}
+.strip--screens{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip--mix{grid-template-columns:.62fr 1.6fr 1.3fr 1.6fr .62fr;height:clamp(14rem,8rem + 12vw,22rem)}
+.cell{position:relative;display:block;overflow:hidden;border-radius:2px;background:var(--bg-3);transition:opacity 450ms var(--ease-out),filter 450ms var(--ease-out)}
+.cell img,.cell video{width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--ease-out)}
+.strip--posters .cell{aspect-ratio:707 / 1000}
+.strip--screens .cell{aspect-ratio:16 / 10}
+.cell:hover img,.cell:hover video{transform:scale(1.03)}
+.cell-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:.75rem;padding:.55rem .65rem;background:linear-gradient(transparent,rgba(10,10,12,.82));color:var(--fg);opacity:.95}
+.cell-cap span:first-child{color:var(--fg-2)}
+.cell::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform 600ms var(--ease-cut)}
+.cell:hover::after,.cell:focus-visible::after{transform:scaleX(1)}
+.cell .tc{position:absolute;top:.55rem;right:.65rem;color:var(--fg);font-size:var(--t-mono);opacity:0;transition:opacity var(--d-fast)}
+.cell:hover .tc{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .strip:has(.cell:hover) .cell:not(:hover){opacity:.35;filter:grayscale(1)}
+}
+/* Tablette / mobile : la bande devient un défilement horizontal aimanté */
 @media (max-width:1023px){
-  .clip,.clip--rev,.clip--mid{row-gap:1.5rem}
-  .clip .clip-media,.clip--rev .clip-media,.clip--mid .clip-media{grid-column:1 / -1;order:1}
-  .clip .clip-info,.clip--rev .clip-info,.clip--mid .clip-info{grid-column:1 / span 8;order:2}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:auto}
+  .strip::-webkit-scrollbar{display:none}
+  .strip .cell{flex:none;scroll-snap-align:start}
+  .strip--posters .cell{width:clamp(9.5rem,34vw,14rem)}
+  .strip--screens .cell{width:clamp(16rem,72vw,26rem)}
+  .strip--mix .cell{height:clamp(13rem,40vw,18rem);width:auto;aspect-ratio:var(--ar,1)}
 }
-@media (hover:none){ .clip-hud span:last-child{display:none} .clip-head{display:none} }
-@media (max-width:759px){
-  .clip .clip-info,.clip--rev .clip-info,.clip--mid .clip-info{grid-column:1 / -1}
-  .clip-media{aspect-ratio:4 / 5;cursor:default}
-}
+.strip-hint{display:none;padding:0 var(--panel-pad) var(--panel-pad);margin-top:-.4rem;color:var(--fg-3)}
+@media (max-width:1023px){ .strip-hint{display:block} }
 
-/* ── 12. À PROPOS ──────────────────────────────────────────────── */
-.about-grid{align-items:start}
-.portrait{grid-column:1 / span 4;position:relative;padding:.6rem}
-.portrait img{width:100%;aspect-ratio:3 / 4;object-fit:cover;border-radius:var(--radius);filter:grayscale(1) contrast(1.05);transition:filter var(--d-slow) var(--ease-out)}
-.portrait:hover img{filter:none}
-.portrait figcaption{display:flex;justify-content:space-between;margin-top:.9rem;color:var(--fg-3)}
-.about-body{grid-column:6 / span 7;display:flex;flex-direction:column;gap:clamp(2rem,1.5rem + 2vw,3.5rem)}
-.about-body .h2 em{color:var(--fg-2)}
-.fx-list{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.fx-list li{display:flex;align-items:baseline;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:var(--t-body)}
-.fx-list li:nth-child(odd){padding-right:1rem}
-.fx-list li .mono{color:var(--fg-3);min-width:1.6rem}
-.about-status{display:flex;flex-wrap:wrap;gap:1.25rem 2rem}
+/* ── 12. À PROPOS — panneau « Inspecteur » ─────────────────────── */
+.inspector{grid-template-columns:repeat(12,minmax(0,1fr))}
+.insp-portrait{grid-column:1 / span 4;grid-row:1 / span 2;position:relative;display:flex;flex-direction:column}
+.insp-portrait .portrait-frame{flex:1;position:relative;margin:0 var(--panel-pad) var(--panel-pad);min-height:22rem}
+.insp-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter var(--d-slow) var(--ease-out)}
+.insp-portrait:hover img{filter:none}
+.insp-portrait .hud{position:absolute;inset:auto .75rem .75rem;display:flex;justify-content:space-between;color:var(--fg);mix-blend-mode:difference;pointer-events:none;z-index:1}
+.insp-bio{grid-column:5 / span 8}
+.insp-bio .body{padding:clamp(1.5rem,1rem + 2vw,2.75rem) var(--panel-pad);display:flex;flex-direction:column;gap:1.25rem}
+.insp-bio .lead{font-size:clamp(1.3rem,1rem + 1.1vw,2.1rem);line-height:1.25;letter-spacing:-.025em;max-width:28em}
+.insp-bio .body p:not(.lead){color:var(--fg-2);max-width:40em}
+.insp-props{grid-column:5 / span 4}
+.insp-fx{grid-column:9 / span 4}
+.props{padding:.25rem var(--panel-pad) var(--panel-pad)}
+.props div{display:grid;grid-template-columns:minmax(5.5rem,30%) 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.props div:last-child{border-bottom:0}
+.props dt{color:var(--fg-3)}
+.props dd{color:var(--fg);font-size:var(--t-small)}
+.fx{padding:.25rem var(--panel-pad) var(--panel-pad);display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}
+.fx li{display:flex;align-items:baseline;gap:.75rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.fx li .mono{color:var(--fg-3)}
+.fx li::after{content:"";margin-left:auto;width:1.6rem;height:.35rem;border-radius:1px;background:var(--bg-4);align-self:center}
+.fx li:hover::after{background:var(--signal)}
 @media (max-width:1023px){
-  .portrait{grid-column:1 / span 5}
-  .about-body{grid-column:7 / span 6}
+  .insp-portrait{grid-column:1 / span 5;grid-row:1}
+  .insp-bio{grid-column:6 / span 7;grid-row:1}
+  .insp-props{grid-column:1 / span 6}
+  .insp-fx{grid-column:7 / span 6}
 }
 @media (max-width:759px){
-  .portrait{grid-column:1 / span 10;margin-bottom:2.5rem}
-  .about-body{grid-column:1 / -1}
-  .fx-list{grid-template-columns:1fr}
-  .fx-list li:nth-child(odd){padding-right:0}
+  .insp-portrait,.insp-bio,.insp-props,.insp-fx{grid-column:1 / -1;grid-row:auto}
+  .insp-portrait .portrait-frame{min-height:0;aspect-ratio:4 / 5}
+  .fx{grid-template-columns:1fr}
 }
 
 /* ── 13. PARCOURS — timeline ───────────────────────────────────── */
