@@ -34,7 +34,7 @@
     let target = scrollY, current = scrollY, running = false;
     const max = () => doc.scrollHeight - innerHeight;
     function step() {
-      current += (target - current) * 0.12;
+      current += (target - current) * 0.2;
       if (Math.abs(target - current) < 0.5) { current = target; running = false; }
       scrollTo(0, current);
       if (running) requestAnimationFrame(step);
@@ -238,7 +238,7 @@
     };
     dockTrack.addEventListener('pointerdown', (e) => { if (e.target.closest('.dock-clip') && e.pointerType !== 'mouse') return; drag = true; dockTrack.setPointerCapture(e.pointerId); });
     dockTrack.addEventListener('pointermove', (e) => { if (drag) { e.preventDefault(); seek(e); } });
-    dockTrack.addEventListener('pointerup', () => { drag = false; });
+    ['pointerup', 'pointercancel'].forEach((ev) => dockTrack.addEventListener(ev, () => { drag = false; }));
   }
 
   /* ── TÊTE DE LECTURE : rendu des titres ────────────────────────
@@ -283,35 +283,7 @@
 
   /* ── DÉCODAGE : les données techniques défilent à 25 i/s ─────── */
   const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  function decode(el) {
-    if (reduced || el.dataset.decoding) return;
-    const final = el.textContent;
-    if (!final.trim()) return;
-    el.dataset.decoding = '1';
-    el.classList.add('is-decoding');
-    const frames = Math.min(14, 6 + Math.round(final.length / 3));
-    let f = 0;
-    const stop = () => { clearInterval(id); el.classList.remove('is-decoding'); delete el.dataset.decoding; };
-    // si la langue change pendant le décodage, lang.js a déjà écrit le bon texte
-    document.addEventListener('langchange', stop, { once: true });
-    const id = setInterval(() => {
-      f++;
-      const settled = Math.floor((f / frames) * final.length);
-      let out = '';
-      for (let i = 0; i < final.length; i++) {
-        const c = final[i];
-        if (i < settled || !/[0-9A-Za-zÀ-ÿ]/.test(c)) out += c;
-        else out += /[0-9]/.test(c) ? String(Math.floor(Math.random() * 10)) : GLYPHS[Math.floor(Math.random() * 26)];
-      }
-      el.textContent = out;
-      if (f >= frames) {
-        clearInterval(id);
-        el.textContent = final;
-        el.classList.remove('is-decoding');
-        delete el.dataset.decoding;
-      }
-    }, 1000 / FPS);
-  }
+  function decode() { /* simplification : plus d'effet de décodage */ }
   const DECODE_SEL = '.panel-bar > span, .props dt, .slate-meta span, .slate-tc span, .clip-num span, .prop dd, .eyebrow span, .tl-year, .meta-sheet dt, .meter-val, .poster-cap .h4 .mono';
   const decodeTargets = () => $$(DECODE_SEL).filter((el) => !el.children.length);
 
@@ -386,10 +358,11 @@
   const shuttles = $$('.js-shuttle');
   let lastY = scrollY, lastT = performance.now(), idleTimer = null, shuttleTxt = '';
   function updateShuttle(y) {
-    if (!shuttles.length) return;
     const now = performance.now();
     const v = (y - lastY) / Math.max(1, now - lastT);          // px/ms
     lastY = y; lastT = now;
+    kickTrack(v);
+    if (!shuttles.length) return;
     const speed = Math.abs(v) * 1000 / innerHeight;           // écrans / seconde
     const x = speed < 0.05 ? 0 : speed < 1.2 ? 1 : speed < 3 ? 2 : speed < 6 ? 4 : 8;
     const txt = x === 0 ? '❚❚' : (v > 0 ? (x > 1 ? '▶▶ ' : '▶ ') : (x > 1 ? '◀◀ ' : '◀ ')) + x + '×';
@@ -400,6 +373,10 @@
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => { shuttleTxt = '❚❚'; shuttles.forEach((s) => { s.textContent = '❚❚'; s.classList.remove('is-play'); }); }, 260);
   }
+
+  /* ── INTRO : l’intro « Ak. » (accueil) expose window.akIntro, une
+     promesse résolue quand le hero peut s’animer. Ailleurs : immédiat. */
+  const leaderDone = window.akIntro || Promise.resolve();
 
   /* ── Intro du hero : la tête de lecture traverse le moniteur ── */
   const hero = $('.hero');
@@ -434,13 +411,13 @@
       };
       // le moniteur s'allume dès le départ ; seuls les titres attendent la tête de lecture
       const begin = () => { markReady(); requestAnimationFrame(run); };
-      setTimeout(finish, 2200); // filet de sécurité si rAF est suspendu (onglet en arrière-plan)
+      leaderDone.then(() => setTimeout(finish, 2200)); // filet de sécurité si rAF est suspendu (onglet en arrière-plan)
       // on attend les polices au plus 300 ms : jamais d'écran vide prolongé
       const fontsOrTimeout = Promise.race([
         document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
         new Promise((r) => setTimeout(r, 300))
       ]);
-      fontsOrTimeout.then(() => setTimeout(begin, doc.classList.contains('is-entering') ? 220 : 0));
+      Promise.all([fontsOrTimeout, leaderDone]).then(() => setTimeout(begin, doc.classList.contains('is-entering') ? 220 : 120));
       addEventListener('resize', () => headEl.style.setProperty('--h', track.clientWidth - 2));
     }
   }
@@ -474,7 +451,7 @@
     if (ctl) {
       const label = () => {
         const en = lang() === 'en';
-        ctl.innerHTML = v.paused ? (en ? '▶ Play' : '▶ Lecture') : (en ? '❚❚ Pause' : '❚❚ Pause');
+        ctl.innerHTML = v.paused ? (en ? '▶ Play' : '▶ Lire') : (en ? '❚❚ Pause' : '❚❚ Pause');
         ctl.setAttribute('aria-label', v.paused ? (en ? 'Play the video' : 'Lire la vidéo') : (en ? 'Pause the video' : 'Mettre la vidéo en pause'));
         screen.classList.toggle('is-paused', v.paused);
       };
@@ -637,15 +614,25 @@
   /* ── Copier l'e-mail ───────────────────────────────────────── */
   $$('[data-copy]').forEach((b) => {
     const label = $('.copy-label', b);
+    const scope = b.closest('section, footer') || document;
+    const toast = $('.copy-toast', scope);
+    let t = null, saved = null;
     b.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(b.dataset.copy);
-        label.textContent = lang() === 'en' ? 'Copied' : 'Copié';
       } catch (e) {
         location.href = 'mailto:' + b.dataset.copy;
         return;
       }
-      setTimeout(() => { label.textContent = lang() === 'en' ? 'Copy' : 'Copier'; }, 1800);
+      const en = lang() === 'en';
+      if (saved === null) saved = label.innerHTML;
+      label.textContent = en ? 'Copied ✓' : 'Copié ✓';
+      if (toast) { toast.textContent = b.dataset.copy + (en ? ' — in your clipboard' : ' — dans le presse-papiers'); toast.classList.add('is-on'); }
+      clearTimeout(t);
+      t = setTimeout(() => {
+        label.innerHTML = saved; saved = null;
+        if (toast) toast.classList.remove('is-on');
+      }, 2200);
     });
   });
 
@@ -659,15 +646,33 @@
       if (a.target && a.target !== '_self') return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
-      if (url.pathname === location.pathname) return;           // ancre sur la même page
+      if (url.pathname === location.pathname && url.search === location.search) return;   // ancre sur la même page
       e.preventDefault();
       if (cutLabel) cutLabel.textContent = a.dataset.slate || a.textContent.trim().replace(/\s+/g, ' ').slice(0, 48);
-      doc.classList.add('is-leaving');
       try { sessionStorage.setItem('ak-cut', '1'); } catch (err) { /* stockage indisponible */ }
+      // RACCORD : le visuel cliqué s'agrandit jusqu'à remplir l'écran, puis coupe au noir
+      const img = a.querySelector('.work-media .work-img img, .idx-media img, .next-thumb img, :scope > img');
+      const r = img && img.getBoundingClientRect();
+      if (img && r.width > 40 && r.bottom > 0 && r.top < innerHeight) {
+        const ghost = img.cloneNode();
+        ghost.removeAttribute('srcset'); ghost.removeAttribute('loading');
+        ghost.className = 'match-cut';
+        ghost.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+        document.body.appendChild(ghost);
+        const s = Math.max(innerWidth / r.width, innerHeight / r.height);
+        ghost.animate([
+          { transform: 'none', clipPath: 'inset(0)' },
+          { transform: `translate(${innerWidth / 2 - (r.left + r.width / 2)}px,${innerHeight / 2 - (r.top + r.height / 2)}px) scale(${s})`, clipPath: 'inset(0)' }
+        ], { duration: 520, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+        setTimeout(() => doc.classList.add('is-leaving'), 380);
+        setTimeout(() => { location.href = url.href; }, 760);
+        return;
+      }
+      doc.classList.add('is-leaving');
       setTimeout(() => { location.href = url.href; }, 380);
     });
   }
-  addEventListener('pageshow', (e) => { if (e.persisted) doc.classList.remove('is-leaving'); });
+  addEventListener('pageshow', (e) => { if (e.persisted) { doc.classList.remove('is-leaving'); $$('.match-cut').forEach((g) => g.remove()); } });
   setTimeout(() => doc.classList.remove('is-entering'), 800);
 
   /* ── Parcours : position « aujourd'hui » + liens clip ↔ fiche ── */
@@ -693,6 +698,175 @@
       });
     });
   });
+
+  /* ── VITESSE : la piste A1 suit l'élan du scroll ──────────────
+     playbackRate de l'animation CSS : accélère, s'inverse en
+     remontant, puis revient en douceur à sa vitesse de croisière. */
+  const trackRun = $('.track-run');
+  const trackAnim = (!reduced && trackRun && trackRun.getAnimations) ? trackRun.getAnimations()[0] : null;
+  if (trackAnim) trackAnim.currentTime = 48000 * 400;   // marge : la lecture arrière n'atteint jamais 0
+  let rate = 1, rateTarget = 1, rateLoop = false;
+  function rateStep() {
+    rateTarget += (1 - rateTarget) * 0.05;
+    rate += (rateTarget - rate) * 0.14;
+    trackAnim.playbackRate = rate;
+    trackRun.style.setProperty('--skew', Math.max(-12, Math.min(12, (rate - 1) * -1.6)).toFixed(2) + 'deg');
+    if (Math.abs(rate - 1) < 0.02 && Math.abs(rateTarget - 1) < 0.02) {
+      trackAnim.playbackRate = 1; trackRun.style.setProperty('--skew', '0deg'); rateLoop = false; return;
+    }
+    requestAnimationFrame(rateStep);
+  }
+  function kickTrack(v) {
+    if (!trackAnim || !v) return;
+    const t = Math.max(-7, Math.min(9, 1 + v * 6));
+    if (Math.abs(t - 1) > Math.abs(rateTarget - 1)) rateTarget = t;
+    if (!rateLoop) { rateLoop = true; requestAnimationFrame(rateStep); }
+  }
+
+  /* ── VISEUR : curseur contextuel + boutons aimantés ──────────── */
+  if (finePointer && !reduced) {
+    const cur = document.createElement('div');
+    cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<i></i>';
+    const tag = document.createElement('div');
+    tag.className = 'cursor-tag'; tag.setAttribute('aria-hidden', 'true'); tag.innerHTML = '<span></span>';
+    const tagTxt = tag.firstElementChild;
+    document.body.append(cur, tag);
+    let mx = -100, my = -100, cx = -100, cy = -100, tx = -100, ty = -100, moving = false, seen = false;
+    const LABELS = {
+      view: ['Voir', 'View'], play: ['Lire', 'Play'], open: ['Ouvrir', 'Open'], drag: ['Déplacer', 'Drag'], copy: ['Copier', 'Copy']
+    };
+    function kind(t) {
+      if (!t || !t.closest) return null;
+      const own = t.closest('[data-cursor]');
+      if (own) return own.dataset.cursor;
+      if (t.closest('[data-view]')) return 'view';
+      const cell = t.closest('.cell');
+      if (t.closest('.clip-media, .screen') || (cell && $('video', cell))) return 'play';
+      if (t.closest('.cell, .project-title a, .next, .next-link')) return 'open';
+      if (t.closest('.dock-track')) return 'link';
+      if (t.closest('a, button, [role="button"], label, summary')) return 'link';
+      return null;
+    }
+    function loop() {
+      cx = mx; cy = my;                       // le point suit sans retard ; l'étiquette garde son inertie
+      tx += (mx - tx) * 0.16; ty += (my - ty) * 0.16;
+      cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      tag.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0)`;
+      if (Math.abs(mx - cx) + Math.abs(my - cy) + Math.abs(mx - tx) + Math.abs(my - ty) > 0.4) requestAnimationFrame(loop);
+      else moving = false;
+    }
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      if (!seen) { seen = true; cx = tx = mx; cy = ty = my; doc.classList.add('has-cursor'); }
+      cur.classList.remove('is-hidden');
+      if (!moving) { moving = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    let lastKind = undefined;
+    document.addEventListener('pointerover', (e) => {
+      const k = kind(e.target);
+      if (k === lastKind) return;
+      lastKind = k;
+      const isTag = !!(k && LABELS[k]);
+      cur.classList.toggle('is-link', k === 'link');
+      cur.classList.toggle('is-tag', isTag);
+      tag.classList.toggle('is-on', isTag);
+      if (isTag) tagTxt.textContent = LABELS[k][lang() === 'en' ? 1 : 0];
+    });
+    document.documentElement.addEventListener('pointerleave', () => { cur.classList.add('is-hidden'); tag.classList.remove('is-on'); lastKind = undefined; });
+    addEventListener('pointerdown', () => cur.classList.add('is-down'));
+    addEventListener('pointerup', () => cur.classList.remove('is-down'));
+
+  }
+
+  /* ── GÉNÉRIQUE : les lettres du nom montent une à une ──────── */
+  if (!reduced) {
+    $$('.fin').forEach((fin) => {
+      const word = $('.word', fin);
+      if (!word || word.dataset.split) return;
+      word.dataset.split = '1';
+      word.setAttribute('aria-label', word.textContent.trim());
+      let i = 0;
+      Array.from(word.childNodes).forEach((node) => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          for (const c of node.textContent) {
+            const s = document.createElement('span');
+            s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i++);
+            s.textContent = c;
+            frag.appendChild(s);
+          }
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1) {
+          const s = document.createElement('span');
+          s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i++);
+          node.replaceWith(s); s.appendChild(node);
+        }
+      });
+      fin.dataset.reveal = 'letters';
+      track(fin);
+    });
+  }
+
+  /* ── J / L : séquence précédente / suivante, comme en montage ── */
+  // (raccourcis indiqués dans l'infobulle des boutons ◀ ▶ du dock, plus de pastilles J/L en doublon)
+  addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const k = (e.key || '').toLowerCase();
+    if (k !== 'j' && k !== 'l') return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (doc.classList.contains('is-intro') || document.querySelector('dialog[open], .sheet.is-open')) return;
+    if (!marks.length) return;
+    const y = scrollY, probe = y + innerHeight * 0.4;
+    let i = -1;
+    marks.forEach((m, idx) => { if (probe >= m.top) i = idx; });
+    const t = k === 'l'
+      ? marks[Math.min(marks.length - 1, i + 1)]
+      : (i >= 0 && y - marks[i].top > 40 ? marks[i] : marks[Math.max(0, i - 1)]);
+    if (!t) return;
+    e.preventDefault();
+    goTo(t.el);
+  });
+
+  /* ── TIMELINE INTERACTIVE (dock) ───────────────────────────────
+     Boutons début / précédent / lecture / suivant, aperçu au survol,
+     tête de lecture saisissable, progression, lecture auto (jamais
+     lancée seule, interrompue par toute action de l'utilisateur).
+     Clavier : J / K / L comme dans un logiciel de montage. */
+  if (dock && dockTrack) {
+    // aperçu au survol : nom de la séquence et vignette
+    const peek = document.createElement('div');
+    peek.className = 'dock-peek'; peek.setAttribute('aria-hidden', 'true');
+    peek.innerHTML = '<span class="pk-img"><img alt=""></span><span class="pk-t"></span>';
+    dock.appendChild(peek);
+    const pkImg = $('img', peek), pkT = $('.pk-t', peek);
+    const thumbOf = (m) => {
+      if (m.thumb !== undefined) return m.thumb;
+      const t = m.el.getAttribute('data-thumb');
+      const im = t ? null : m.el.querySelector('img[src]:not([src=""])');
+      m.thumb = t || (im ? im.getAttribute('src') : '');
+      return m.thumb;
+    };
+    const markAt = (y) => { let c = marks[0]; marks.forEach((m) => { if (y >= m.top - 2) c = m; }); return c; };
+    function showPeek(e) {
+      if (!marks.length) return;
+      const r = dockTrack.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const y = t * (doc.scrollHeight - innerHeight);
+      const m = markAt(y + innerHeight * 0.4);
+      pkT.textContent = m.el.getAttribute('data-seq-' + lang()) || m.el.getAttribute('data-seq');
+      const src = thumbOf(m);
+      peek.classList.toggle('no-img', !src);
+      if (src && pkImg.getAttribute('src') !== src) pkImg.src = src;
+      const pw = peek.offsetWidth || 180;
+      peek.style.left = Math.min(innerWidth - pw - 8, Math.max(8, e.clientX - pw / 2)) + 'px';
+      peek.classList.add('is-on');
+    }
+    if (finePointer) {
+      dockTrack.addEventListener('pointermove', showPeek);
+      dockTrack.addEventListener('pointerleave', () => peek.classList.remove('is-on'));
+    }
+  }
 
   /* ── Langue : reconstruire les libellés générés ────────────── */
   document.addEventListener('langchange', () => { measure(); onScroll(); });

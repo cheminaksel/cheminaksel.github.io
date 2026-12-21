@@ -2,48 +2,92 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aksel Chemin | Portfolio MMI</title>
-<meta name="description" content="Portfolio de Aksel Chemin, étudiant en MMI. Explorez mes projets en graphisme, développement web, vidéo et communication digitale.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aksel Chemin — Portfolio · Graphisme, interfaces web et vidéo</title>
+<meta name="description" content="Portfolio d'Aksel Chemin, étudiant en troisième année de BUT MMI à Blois : graphisme, interfaces web et vidéo.">
 <meta name="author" content="Aksel Chemin">
-<meta name="theme-color" content="#121214">
+<meta name="theme-color" content="#0E0D0B">
 <link rel="canonical" href="https://akselchemin.fr/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aksel Chemin — Portfolio MMI">
-<meta property="og:description" content="Créer, penser, raconter. Affiches, logos, sites web, photos, clips et motion design.">
+<meta property="og:site_name" content="Aksel Chemin — Portfolio">
+<meta property="og:title" content="Aksel Chemin — Créer. Penser. Raconter.">
+<meta property="og:description" content="Graphisme, interfaces web et vidéo. Étudiant en troisième année de BUT MMI à Blois.">
 <meta property="og:url" content="https://akselchemin.fr/">
-<meta property="og:image" content="https://akselchemin.fr/web-app-manifest-512x512.png">
+<meta property="og:image" content="https://akselchemin.fr/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary">
-<link rel="icon" type="image/png" href="web-app-manifest-512x512.png">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://akselchemin.fr/assets/img/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300..700;1,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Syne+Mono&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/slamdunk-900.webp" type="image/webp">
 <link rel="stylesheet" href="assets/css/montage.css">
+<link rel="stylesheet" href="assets/css/home.css">
 <script>
   document.documentElement.classList.add('js');
   try { if (sessionStorage.getItem('ak-cut')) { document.documentElement.classList.add('is-entering'); sessionStorage.removeItem('ak-cut'); } } catch (e) {}
+  // Intro « Ak. » : seulement à la première visite de la session
+  (function () {
+    var d = document.documentElement, done;
+    window.akIntro = new Promise(function (r) { done = r; });
+    window.akIntroDone = done;
+    try {
+      var first = !sessionStorage.getItem('ak-seen'), ret = sessionStorage.getItem('ak-return');
+      sessionStorage.setItem('ak-seen', '1');
+      if (first && !ret && !d.classList.contains('is-entering') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is-intro');
+    } catch (e) {}
+    if (!d.classList.contains('is-intro')) done();
+  })();
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Aksel Chemin",
-  "url": "https://akselchemin.fr/",
-  "jobTitle": "Étudiant BUT MMI — design graphique, web et vidéo",
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "IUT de Blois" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Blois", "addressCountry": "FR" },
-  "sameAs": ["https://www.linkedin.com/in/akselchemin/", "https://www.instagram.com/aksel.___/"]
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://akselchemin.fr/#aksel",
+      "name": "Aksel Chemin",
+      "url": "https://akselchemin.fr/",
+      "image": "https://akselchemin.fr/assets/img/portrait-1100.jpg",
+      "jobTitle": "Étudiant en BUT MMI",
+      "knowsAbout": ["Graphisme", "Affiche", "UI/UX", "Développement web", "Vidéo", "Animation", "Communication numérique"],
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "IUT de Blois" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Blois", "addressCountry": "FR" },
+      "sameAs": ["https://www.linkedin.com/in/akselchemin/", "https://www.instagram.com/aksel.___/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://akselchemin.fr/#site",
+      "url": "https://akselchemin.fr/",
+      "name": "Aksel Chemin — Portfolio",
+      "inLanguage": ["fr", "en"],
+      "author": { "@id": "https://akselchemin.fr/#aksel" }
+    }
+  ]
 }
 </script>
+<script src="data/projects.js" defer></script>
 <script src="lang.js" defer></script>
 <script src="assets/js/montage.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main" data-en="Skip to content">Aller au contenu</a>
+
+<!-- ══ INTRO « Ak. » (1re visite de la session, cliquable pour passer) ══ -->
+<div class="intro" aria-hidden="true">
+  <div class="intro-logo">
+    <img src="assets/img/ak-logo-800.webp" alt="" width="800" height="800" decoding="sync">
+    <span class="intro-dot"></span>
+  </div>
+</div>
 
 <!-- ══ EN-TÊTE ══ -->
 <header class="topbar">
@@ -51,16 +95,11 @@
     <span class="brand-mark" aria-hidden="true">Ak<i>.</i></span>
     <span class="brand-name">Aksel Chemin</span>
   </a>
-  <div class="topbar-tc mono" aria-hidden="true">
-    <span class="rec">Rec</span>
-    <span class="tc js-tc">00:00:00:00</span>
-    <span class="seq-now"><span>SEQ 00</span></span>
-  </div>
   <nav class="nav" aria-label="Navigation principale" data-en-aria="Main navigation">
     <ul class="nav-links">
-      <li><a href="#projets"><span class="roll" data-en="Projects">Projets</span></a></li>
+      <li><a href="#projets"><span class="roll" data-en="Work">Projets</span></a></li>
       <li><a href="#about"><span class="roll" data-en="About">À propos</span></a></li>
-      <li><a href="#parcours"><span class="roll" data-en="Journey">Parcours</span></a></li>
+      <li><a href="#playground"><span class="roll" data-en="Lab">Laboratoire</span></a></li>
       <li><a href="#contact"><span class="roll">Contact</span></a></li>
     </ul>
     <button class="lang-toggle" type="button">EN</button>
@@ -71,318 +110,221 @@
 
 <div class="sheet" id="sheet" aria-hidden="true">
   <ol>
-    <li><a href="#projets"><span data-en="Projects">Projets</span><span class="mono">01</span></a></li>
-    <li><a href="#about"><span data-en="About">À propos</span><span class="mono">02</span></a></li>
-    <li><a href="#parcours"><span data-en="Journey">Parcours</span><span class="mono">03</span></a></li>
-    <li><a href="#contact"><span>Contact</span><span class="mono">04</span></a></li>
+    <li><a href="#projets"><span data-en="Work">Projets</span></a></li>
+    <li><a href="#about"><span data-en="About">À propos</span></a></li>
+    <li><a href="#playground"><span data-en="Lab">Laboratoire</span></a></li>
+    <li><a href="#contact"><span>Contact</span></a></li>
   </ol>
-  <div class="sheet-foot mono">
-    <span class="status" data-en="Open to end-of-studies internship">Dispo stage de fin d&#39;études</span>
-    <span class="muted">Blois, FR · <span class="js-clock">--:--</span></span>
+  <div class="sheet-foot">
+    <span class="status" data-avail>À la recherche d'un stage de fin d'études</span>
   </div>
 </div>
 
 <main id="main">
 
-<!-- ══ SEQ 00 — OUVERTURE ══ -->
-<section class="hero" id="top" data-seq="Ouverture" data-seq-en="Opening" aria-labelledby="hero-title">
-  <div class="monitor viewfinder">
-    <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
+<!-- ══ HERO ══ -->
+<section class="hero2" id="top" data-seq="Introduction" data-seq-en="Introduction" data-thumb="assets/img/slamdunk-900.webp" aria-labelledby="hero-title">
+  <div class="hero2-body">
+    <h1 class="hero2-title" id="hero-title">
+      <span class="sr-only" data-en="Aksel Chemin — ">Aksel Chemin — </span>
+      <span class="hw-line hw-line--1"><button class="hw" type="button" data-mode="create" aria-controls="stage"><span class="hw-in" data-en="Create">Créer</span><span class="hw-dot">.</span></button></span>
+      <span class="hw-line hw-line--2"><button class="hw" type="button" data-mode="think" aria-controls="stage"><span class="hw-in"><em data-en="Think">Penser</em></span><span class="hw-dot">.</span></button></span>
+      <span class="hw-line hw-line--3"><button class="hw" type="button" data-mode="tell" aria-controls="stage"><span class="hw-in" data-en="Tell">Raconter</span><span class="hw-dot hw-dot--signal">.</span></button></span>
+    </h1>
 
-    <div class="monitor-top mono" data-intro style="--i:0">
-      <div>
-        <span class="rec" data-en="Rec · Program">Rec · Programme</span>
-        <span class="faint">Portfolio 2026</span>
-      </div>
-      <div>
-        <span data-en="BUT MMI · 3rd year · 2026">BUT MMI · 3ème année · 2026</span>
-        <span class="faint">IUT · Blois</span>
-      </div>
-      <div>
-        <span>Blois, FR — <span class="js-clock">--:--</span></span>
-        <span class="faint">16:9 · 25 i/s</span>
-      </div>
-    </div>
+    <!-- Composition : uniquement mes vraies créations, dans sa propre zone (jamais sous le titre).
+         tabindex -1 : les mêmes liens existent dans la section Projets. -->
+    <div class="stage" id="stage" data-mode="rest">
+      <div class="stage-rig" aria-hidden="true">
+        <!-- Créer : affiches -->
+        <a class="print p-ufo" href="projet.html?id=ufo-street" tabindex="-1" data-cursor="view" data-slate="UFO Street"><img src="assets/img/ufo-street-900.webp" alt="" width="848" height="1200" decoding="async"></a>
+        <a class="print p-cherki" href="projet.html?id=rayan-cherki" tabindex="-1" data-cursor="view" data-slate="Rayan Cherki"><img src="assets/img/cherki-900.webp" alt="" width="900" height="1273" decoding="async"></a>
+        <a class="print p-verstappen" href="projet.html?id=max-verstappen" tabindex="-1" data-cursor="view" data-slate="Max Verstappen"><img src="assets/img/verstappen-900.webp" alt="" width="900" height="1273" decoding="async"></a>
+        <a class="print p-porsche" href="projet.html?id=porsche-911" tabindex="-1" data-cursor="view" data-slate="Porsche 911"><img src="assets/img/porsche-900.webp" alt="" width="900" height="1273" decoding="async"></a>
+        <a class="print p-slam" href="projet.html?id=nike-slam-dunk" tabindex="-1" data-cursor="view" data-slate="Nike × Slam Dunk"><img src="assets/img/slamdunk-900.webp" alt="" width="900" height="1273" decoding="async" fetchpriority="high"></a>
 
-    <div class="monitor-body">
-      <h1 id="hero-title" class="hero-h1">
-        <span class="hero-name" data-intro style="--i:1">Aksel Chemin <span class="mono" data-en="— Portfolio">— Portfolio</span></span>
-        <span class="hero-title display">
-          <span class="line"><span data-en="Create,">Créer,</span></span>
-          <span class="line"><span data-en="&lt;em&gt;Think,&lt;/em&gt;"><em>Penser,</em></span></span>
-          <span class="line"><span data-en="Tell&lt;span class=&quot;hero-dot&quot;&gt;.&lt;/span&gt;">Raconter<span class="hero-dot">.</span></span></span>
-        </span>
-      </h1>
+        <!-- Penser : maquettes d'interfaces -->
+        <a class="win w-1" href="projet.html?id=kendrick-uniqlo" tabindex="-1" data-cursor="view" data-slate="Kendrick Lamar × Uniqlo"><span class="win-bar"></span><img src="assets/figma/kendrick/boutique-fiche-900.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></a>
+        <a class="win w-2" href="projet.html?id=bloisgo" tabindex="-1" data-cursor="view" data-slate="Blois Go"><span class="win-bar"></span><img src="assets/figma/bloisgo/couverture-900.webp" alt="" width="900" height="563" loading="lazy" decoding="async"><video data-src="assets/video/bloisgo.mp4" data-start="2.8" muted loop playsinline preload="none" aria-hidden="true"></video></a>
+        <a class="win w-3" href="projet.html?id=fondation-du-doute" tabindex="-1" data-cursor="view" data-slate="Fondation du Doute"><span class="win-bar"></span><img src="assets/posters/fondation-du-doute-1.webp" alt="" width="1280" height="614" loading="lazy" decoding="async"></a>
+        <div class="ui-grid"></div>
 
-      <dl class="hero-props">
-        <div class="prop" data-intro style="--i:4"><dt class="mono" data-en="Years of training">Ans de formation</dt><dd>3</dd></div>
-        <div class="prop" data-intro style="--i:5"><dt class="mono" data-en="Projects completed">Projets réalisés</dt><dd>40+</dd></div>
-        <div class="prop" data-intro style="--i:6"><dt class="mono" data-en="Tools mastered">Outils maîtrisés</dt><dd>6</dd></div>
-      </dl>
-
-      <div class="hero-aside">
-        <p class="lead" data-intro style="--i:2" data-en="Third-year BUT MMI student. I design digital interfaces and experiences that blend design and development.">Étudiant en 3ème année de BUT MMI. Je conçois des interfaces et des expériences numériques qui allient design et développement.</p>
-        <span class="status" data-intro style="--i:3" data-en="Open to end-of-studies internship">Dispo stage de fin d&#39;études</span>
-        <div class="hero-ctas" data-intro style="--i:4">
-          <a class="btn btn--solid" href="#projets"><span class="roll" data-en="View projects">Voir les projets</span> <span class="arr down" aria-hidden="true">↓</span></a>
-          <a class="btn" href="#contact"><span class="roll" data-en="Get in touch">Me contacter</span> <span class="arr" aria-hidden="true">→</span></a>
-        </div>
+        <!-- Raconter : bobine vidéo silencieuse -->
+        <a class="reel-screen" href="projet.html?f=motion" tabindex="-1" data-cursor="play" data-slate="Motion">
+          <video muted playsinline preload="none" poster="assets/posters/tsa.webp"></video>
+          <span class="reel-wipe" aria-hidden="true"></span>
+        </a>
       </div>
     </div>
 
-    <div class="monitor-bot mono" aria-hidden="true">
-      <span class="tc js-hero-tc">00:00:00:00</span>
-      <span class="faint">Scroll ↓</span>
-    </div>
-    <div class="scrubber" aria-hidden="true">
-      <div class="scrubber-track"></div>
-      <div class="scrubber-ticks"></div>
-      <span class="scrubber-mark" style="left:18%"></span>
-      <span class="scrubber-mark" style="left:40%"></span>
-      <span class="scrubber-mark" style="left:62%"></span>
-      <span class="scrubber-head"></span>
+    <div class="hero2-aside">
+      <p class="hero2-lead" data-en="I'm Aksel Chemin, a third-year MMI student in Blois. I mostly work on graphic design, web interfaces and video.">Je suis Aksel Chemin, étudiant en troisième année de BUT MMI à Blois. Je travaille principalement sur des projets de graphisme, d'interfaces web et de vidéo.</p>
+      <div class="hero-ctas" data-cv-slot>
+        <a class="btn btn--solid" href="#projets"><span class="roll" data-en="Discover my work">Découvrir mes projets</span> <span class="arr down" aria-hidden="true">↘</span></a>
+      </div>
+      <span class="status" data-avail>À la recherche d'un stage de fin d'études</span>
     </div>
   </div>
 </section>
 
-<!-- PISTE A1 — compétences -->
-<div class="track-strip mono" aria-label="Compétences" data-en-aria="Skills" role="region">
-  <span class="track-label">A1</span>
-  <div class="track-run">
-    <span>UI Design</span><span>Motion</span><span>Figma</span><span>HTML CSS JS</span><span>After Effects</span><span>UX Research</span><span>Photographie</span><span>Illustration</span>
-    <span aria-hidden="true">UI Design</span><span aria-hidden="true">Motion</span><span aria-hidden="true">Figma</span><span aria-hidden="true">HTML CSS JS</span><span aria-hidden="true">After Effects</span><span aria-hidden="true">UX Research</span><span aria-hidden="true">Photographie</span><span aria-hidden="true">Illustration</span>
-  </div>
-</div>
-
-<!-- ══ SEQ 01 — PROJETS (chutier) ══ -->
-<section class="section" id="projets" data-seq="Projets" data-seq-en="Projects" aria-labelledby="projets-title">
+<!-- ══ PROJETS SÉLECTIONNÉS ══
+     Six projets. Chaque carte a sa mise en scène (classe st-*) et sa teinte (data-tint),
+     reprise par le fond de la section quand la carte passe au centre de l'écran. -->
+<section class="section works-section" id="projets" data-seq="Projets" data-seq-en="Work" data-thumb="assets/figma/kendrick/collab-affiche-900.webp" aria-labelledby="projets-title">
   <div class="wrap">
-    <header class="slate">
-      <div class="slate-meta mono"><span class="seq">SEQ 01</span><span data-en="3 sequences">3 séquences</span></div>
-      <h2 class="slate-title h2" id="projets-title" data-reveal="sweep" data-en="Selected &lt;em&gt;projects&lt;/em&gt;">Projets <em>sélectionnés</em></h2>
-      <div class="slate-tc mono"><span data-tc-in>IN 00:00:00:00</span><span data-tc-out>OUT 00:00:00:00</span></div>
+    <header class="sec-head">
+      <h2 class="sec-title" id="projets-title" data-reveal="sweep" data-en="Selected &lt;em&gt;work&lt;/em&gt;">Projets <em>sélectionnés</em></h2>
     </header>
 
-    <div class="panels bin">
-      <!-- 01 — Affiches & logos -->
-      <article class="panel project" aria-labelledby="p1-title">
-        <div class="panel-bar mono">
-          <span class="id">V1 · 01</span>
-          <span data-en="Design · Graphic">Design · Graphique</span>
-          <span data-en="2024 — Present">2024 — À ce jour</span>
-          <span class="grow" data-en="6 posters · 1 logo · 2 avatar styles">6 affiches · 1 logo · 2 styles d'avatars</span>
-          <a href="affiches-logos (5).html" data-slate="Affiches &amp; Logos"><span class="roll" data-en="Open the sequence">Ouvrir la séquence</span> <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="project-head">
-          <h3 class="project-title" id="p1-title" data-reveal="sweep"><a href="affiches-logos (5).html" data-slate="Affiches &amp; Logos" data-en="Posters &amp; Logos">Affiche et Logo</a></h3>
-          <div class="project-side" data-reveal="up">
-            <p data-en="Graphic design of event posters and logos — from the brief to the final layout, including typographic and colour research.">Conception graphique d'affiches événementielles et de logos — du brief à la mise en page finale, en passant par la recherche typographique et chromatique.</p>
-            <div class="tags"><span class="tag">Illustrator</span><span class="tag">InDesign</span><span class="tag">Photoshop</span><span class="tag">Figma</span></div>
-          </div>
-        </div>
-        <div class="strip strip--posters" data-reveal="trim">
-          <a class="cell" href="affiches-logos (5).html#affiches" data-slate="Affiches &amp; Logos"><img src="assets/img/banshee-900.jpg" alt="Affiche The Banshee" width="380" height="535" loading="lazy" decoding="async"><span class="cell-cap mono"><span>01</span><span>The Banshee</span></span></a>
-          <a class="cell" href="affiches-logos (5).html#affiches" data-slate="Affiches &amp; Logos"><img src="assets/img/ufo-street-900.jpg" alt="Affiche UFO Street" width="848" height="1200" loading="lazy" decoding="async"><span class="cell-cap mono"><span>02</span><span>UFO Street</span></span></a>
-          <a class="cell" href="affiches-logos (5).html#affiches" data-slate="Affiches &amp; Logos"><img src="assets/img/cherki-900.jpg" alt="Affiche Rayan Cherki — Manchester City" width="900" height="1273" loading="lazy" decoding="async"><span class="cell-cap mono"><span>03</span><span>Rayan Cherki</span></span></a>
-          <a class="cell" href="affiches-logos (5).html#affiches" data-slate="Affiches &amp; Logos"><img src="assets/img/verstappen-900.jpg" alt="Affiche Max Verstappen" width="900" height="1273" loading="lazy" decoding="async"><span class="cell-cap mono"><span>04</span><span>Verstappen</span></span></a>
-          <a class="cell" href="affiches-logos (5).html#affiches" data-slate="Affiches &amp; Logos"><img src="assets/img/porsche-900.jpg" alt="Affiche Porsche 911" width="900" height="1273" loading="lazy" decoding="async"><span class="cell-cap mono"><span>05</span><span>Porsche 911</span></span></a>
-          <a class="cell" href="affiches-logos (5).html#affiches" data-slate="Affiches &amp; Logos"><img src="assets/img/slamdunk-900.jpg" alt="Affiche Nike × Slam Dunk" width="900" height="1273" loading="lazy" decoding="async"><span class="cell-cap mono"><span>06</span><span>Slam Dunk</span></span></a>
-        </div>
-        <p class="strip-hint mono" aria-hidden="true" data-en="Swipe ↔">Faire glisser ↔</p>
-      </article>
+    <div class="works">
+      <!-- Kendrick Lamar × Uniqlo — écran + deux mobiles -->
+      <a class="work w-01" href="projet.html?id=kendrick-uniqlo" data-cursor="play" data-tint="#1b0e0c" data-slate="Kendrick Lamar × Uniqlo">
+        <figure class="work-media is-wide st-device" data-reveal="rise">
+          <div class="work-img" data-slip="3"><img src="assets/figma/kendrick/collab-affiche-900.webp" srcset="assets/figma/kendrick/collab-affiche-900.webp 900w, assets/figma/kendrick/collab-affiche.webp 1440w" sizes="(min-width:1024px) 62vw, 92vw" alt="Maquette du site UT × Kendrick Lamar, page « La collab »" width="1440" height="900" loading="lazy" decoding="async"><video data-src="assets/video/kendrick-uniqlo.mp4" data-start="2.8" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <span class="st-phone st-phone--a" aria-hidden="true"><img src="assets/figma/kendrick/mobile-fiche.webp" alt="" width="375" height="812" loading="lazy" decoding="async"></span>
+          <span class="st-phone st-phone--b" aria-hidden="true"><img src="assets/figma/kendrick/mobile-panier.webp" alt="" width="375" height="812" loading="lazy" decoding="async"></span>
+        </figure>
+        <div class="work-meta"><h3 class="work-title"><span>Kendrick Lamar × Uniqlo</span></h3><span class="work-info" data-en="E-commerce concept">Concept e-commerce</span><span class="work-year">2026</span></div>
+      </a>
+      <!-- Blois Go — planche + écrans de téléphone -->
+      <a class="work w-02" href="projet.html?id=bloisgo" data-cursor="play" data-tint="#0c1a1f" data-slate="Blois Go">
+        <figure class="work-media is-wide st-phones" data-reveal="rise">
+          <div class="work-img" data-slip="3"><img src="assets/figma/bloisgo/couverture-900.webp" srcset="assets/figma/bloisgo/couverture-900.webp 900w, assets/figma/bloisgo/couverture.webp 1600w" sizes="(min-width:1024px) 62vw, 92vw" alt="Blois Go : logo, mascotte Spot et écran d'accueil" width="1600" height="1000" loading="lazy" decoding="async"><video data-src="assets/video/bloisgo.mp4" data-start="2.8" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <span class="st-phone st-phone--c" aria-hidden="true"><img src="assets/figma/bloisgo/ecran-carte.webp" alt="" width="700" height="1600" loading="lazy" decoding="async"></span>
+          <span class="st-phone st-phone--d" aria-hidden="true"><img src="assets/figma/bloisgo/ecran-oeuvre.webp" alt="" width="700" height="1600" loading="lazy" decoding="async"></span>
+        </figure>
+        <div class="work-meta"><h3 class="work-title"><span>Blois Go</span></h3><span class="work-info" data-en="Web app">Application web</span></div>
+      </a>
+      <!-- CERTeM — les deux kakémonos côte à côte -->
+      <a class="work w-03" href="projet.html?id=certem" data-cursor="view" data-tint="#0d1522" data-slate="CERTeM">
+        <figure class="work-media is-wide st-stand" data-reveal="rise">
+          <div class="work-img" data-slip="3"><img src="assets/figma/certem/kakemono-a-900.webp" alt="Kakémonos du CERTeM, deux propositions" width="600" height="1499" loading="lazy" decoding="async"><img src="assets/figma/certem/kakemono-b-900.webp" alt="" width="600" height="1497" loading="lazy" decoding="async"></div>
+        </figure>
+        <div class="work-meta"><h3 class="work-title"><span>CERTeM</span></h3><span class="work-info" data-en="Internship · UI/UX and print">Stage · UI/UX et supports imprimés</span><span class="work-year">2026</span></div>
+      </a>
+      <!-- Nike × Slam Dunk — affiche collée sur un mur -->
+      <a class="work w-04" href="projet.html?id=nike-slam-dunk" data-cursor="view" data-tint="#1a1714" data-slate="Nike × Slam Dunk">
+        <figure class="work-media is-scene st-wall" data-reveal="rise" style="--i:1">
+          <div class="work-img st-print" data-slip="2"><img src="assets/img/slamdunk-900.webp" srcset="assets/img/slamdunk-900.webp 900w, assets/img/slamdunk-1600.webp 1600w" sizes="(min-width:1024px) 30vw, 80vw" alt="Affiche Nike × Slam Dunk" width="900" height="1273" loading="lazy" decoding="async"><span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span></div>
+        </figure>
+        <div class="work-meta"><h3 class="work-title"><span>Nike × Slam Dunk</span></h3><span class="work-info" data-en="Poster">Affiche</span></div>
+      </a>
+      <!-- Porsche 911 — galerie, cadre métal -->
+      <a class="work w-05" href="projet.html?id=porsche-911" data-cursor="view" data-tint="#171717" data-slate="Porsche 911">
+        <figure class="work-media is-scene st-gallery" data-reveal="rise">
+          <div class="work-img st-print" data-slip="2"><img src="assets/img/porsche-900.webp" srcset="assets/img/porsche-900.webp 900w, assets/img/porsche-1600.webp 1600w" sizes="(min-width:1024px) 30vw, 80vw" alt="Affiche Porsche 911" width="900" height="1273" loading="lazy" decoding="async"></div>
+        </figure>
+        <div class="work-meta"><h3 class="work-title"><span>Porsche 911</span></h3><span class="work-info" data-en="Poster">Affiche</span></div>
+      </a>
+      <!-- Fondation du Doute — écran d'ordinateur + vidéo au survol -->
+      <a class="work w-06" href="projet.html?id=fondation-du-doute" data-cursor="play" data-tint="#1a160f" data-slate="Fondation du Doute">
+        <figure class="work-media is-wide st-screen" data-reveal="rise" style="--i:1">
+          <span class="st-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="work-img" data-slip="3"><img src="assets/posters/fondation-du-doute-1.webp" alt="Recréation du site de la Fondation du Doute" width="1280" height="614" loading="lazy" decoding="async"><video data-src="fondation-du-doute.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        </figure>
+        <div class="work-meta"><h3 class="work-title"><span>Fondation du Doute</span></h3><span class="work-info" data-en="Website recreation">Recréation de site web</span></div>
+      </a>
+    </div>
 
-      <!-- 02 — Développement web -->
-      <article class="panel project" aria-labelledby="p2-title">
-        <div class="panel-bar mono">
-          <span class="id">V2 · 02</span>
-          <span data-en="Web Development · JS">Développement Web · JS</span>
-          <span data-en="2024 — Present">2024 — À ce jour</span>
-          <span class="grow" data-en="3 websites">3 sites</span>
-          <a href="developpement-web (2).html" data-slate="Développement web"><span class="roll" data-en="Open the sequence">Ouvrir la séquence</span> <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="project-head">
-          <h3 class="project-title" id="p2-title" data-reveal="sweep"><a href="developpement-web (2).html" data-slate="Développement web" data-en="Web development">Développement web</a></h3>
-          <div class="project-side" data-reveal="up">
-            <p data-en="Design and integration of responsive websites — from structured HTML/CSS code to faithful recreations of digital identities.">Conception et intégration de sites web responsives — du code structuré HTML/CSS à la recréation fidèle d'identités numériques.</p>
-            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">WordPress</span></div>
-          </div>
-        </div>
-        <div class="strip strip--screens" data-reveal="trim">
-          <a class="cell" href="developpement-web (2).html" data-slate="Développement web"><video src="elden-ring.mp4#t=0.1" data-hoverplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="tc js-vtc" aria-hidden="true">00:00:00:00</span><span class="cell-cap mono"><span>01</span><span>Elden Ring</span></span></a>
-          <a class="cell" href="developpement-web (2).html" data-slate="Développement web"><video src="fondation-du-doute.mp4#t=0.1" data-hoverplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="tc js-vtc" aria-hidden="true">00:00:00:00</span><span class="cell-cap mono"><span>02</span><span>Fondation du Doute</span></span></a>
-          <a class="cell" href="developpement-web (2).html" data-slate="Développement web"><video src="cap-ciné.mp4#t=0.1" data-hoverplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="tc js-vtc" aria-hidden="true">00:00:00:00</span><span class="cell-cap mono"><span>03</span><span>Cap'Ciné</span></span></a>
-        </div>
-        <p class="strip-hint mono" aria-hidden="true" data-en="Swipe ↔">Faire glisser ↔</p>
-      </article>
-
-      <!-- 03 — Photos & clips -->
-      <article class="panel project" aria-labelledby="p3-title">
-        <div class="panel-bar mono">
-          <span class="id">V3 · 03</span>
-          <span data-en="Video/Photos · Editing · Motion Design">Vidéo/Photos · Montage · Motion Design</span>
-          <span data-en="2024 — Present">2024 — À ce jour</span>
-          <span class="grow" data-en="7 photos · 3 animations">7 photos · 3 animations</span>
-          <a href="medias.html" data-slate="Photos &amp; Clips"><span class="roll" data-en="Open the sequence">Ouvrir la séquence</span> <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="project-head">
-          <h3 class="project-title" id="p3-title" data-reveal="sweep"><a href="medias.html" data-slate="Photos &amp; Clips" data-en="Photos &amp; Clips">Photos et Clips</a></h3>
-          <div class="project-side" data-reveal="up">
-            <p data-en="Photography, video editing and motion design — capturing and animating moments to tell visual stories.">Photographie, montage vidéo et motion design — capturer et animer des moments pour raconter des histoires visuelles.</p>
-            <div class="tags"><span class="tag">Premiere Pro</span><span class="tag">After Effects</span><span class="tag">Lightroom</span></div>
-          </div>
-        </div>
-        <div class="strip strip--mix" data-reveal="trim">
-          <a class="cell" href="medias.html#photos" data-slate="Photos &amp; Clips" style="--ar:.57"><img src="assets/img/photo-7-900.jpg" alt="Statue équestre de Jeanne d'Arc, Blois" width="900" height="1577" loading="lazy" decoding="async"><span class="cell-cap mono"><span>01</span><span>Photo</span></span></a>
-          <a class="cell" href="medias.html#motion" data-slate="Photos &amp; Clips" style="--ar:1.78"><video src="TSA.mp4#t=0.1" data-hoverplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="tc js-vtc" aria-hidden="true">00:00:00:00</span><span class="cell-cap mono"><span>02</span><span data-en="ASD awareness">Sensibilisation TSA</span></span></a>
-          <a class="cell" href="medias.html#photos" data-slate="Photos &amp; Clips" style="--ar:1.5"><img src="assets/img/photo-2-900.jpg" alt="Toits de Blois et église Saint-Nicolas sous un ciel bleu" width="900" height="600" loading="lazy" decoding="async"><span class="cell-cap mono"><span>03</span><span>Photo</span></span></a>
-          <a class="cell" href="medias.html#motion" data-slate="Photos &amp; Clips" style="--ar:1.78"><video src="Eye tracking.mp4#t=0.1" data-hoverplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="tc js-vtc" aria-hidden="true">00:00:00:00</span><span class="cell-cap mono"><span>04</span><span>Eye Tracking</span></span></a>
-          <a class="cell" href="medias.html#photos" data-slate="Photos &amp; Clips" style="--ar:.67"><img src="assets/img/photo-1-900.jpg" alt="Ruelle en escalier des Grands Degrés Saint-Louis, Blois" width="900" height="1350" loading="lazy" decoding="async"><span class="cell-cap mono"><span>05</span><span>Photo</span></span></a>
-        </div>
-        <p class="strip-hint mono" aria-hidden="true" data-en="Swipe ↔">Faire glisser ↔</p>
-      </article>
+    <div class="works-more" data-reveal="up">
+      <a class="btn" href="projet.html" data-slate="Index"><span class="roll" data-en="All projects">Tous les projets</span> <span class="arr" aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 
-<!-- ══ SEQ 02 — À PROPOS (inspecteur) ══ -->
-<section class="section" id="about" data-seq="À propos" data-seq-en="About" aria-labelledby="about-title">
+<!-- ══ À PROPOS (présentation, parcours) ══ -->
+<section class="section about-section" id="about" data-seq="À propos" data-seq-en="About" data-thumb="assets/img/portrait-700.webp" aria-labelledby="about-title">
   <div class="wrap">
-    <header class="slate">
-      <div class="slate-meta mono"><span class="seq">SEQ 02</span><span data-en="Inspector">Inspecteur</span></div>
-      <h2 class="slate-title h2" id="about-title" data-reveal="sweep">Design <em>+</em> code.</h2>
-      <div class="slate-tc mono"><span data-tc-in>IN 00:00:00:00</span><span data-tc-out>OUT 00:00:00:00</span></div>
+    <header class="sec-head">
+      <h2 class="sec-title" id="about-title" data-reveal="sweep" data-en="About">À <em>propos</em></h2>
     </header>
 
-    <div class="panels inspector">
-      <figure class="panel insp-portrait">
-        <div class="panel-bar mono"><span class="id">Cam A</span><span class="grow">Aksel Chemin</span><span>3:4</span></div>
-        <div class="portrait-frame viewfinder" data-slip="5" data-reveal="trim">
-          <img src="assets/img/portrait.jpg" alt="Portrait d'Aksel Chemin" width="600" height="797" loading="lazy" decoding="async">
-          <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
-          <span class="hud mono" aria-hidden="true"><span class="rec">Rec</span><span class="tc js-tc">00:00:00:00</span></span>
+    <div class="about-grid">
+      <figure class="about-photo" data-reveal="rise">
+        <div class="about-frame" data-slip="4">
+          <img src="assets/img/portrait-1100.webp" srcset="assets/img/portrait-700.webp 700w, assets/img/portrait-1100.webp 1100w" sizes="(min-width:1024px) 34vw, 92vw" alt="Portrait d'Aksel Chemin, souriant, lunettes dorées et t-shirt bleu marine" width="1100" height="1375" loading="lazy" decoding="async">
         </div>
       </figure>
 
-      <div class="panel insp-bio">
-        <div class="panel-bar mono"><span class="id">Bio</span><span class="grow" data-en="[ 01 — About ]">[ 01 — À propos ]</span></div>
-        <div class="body" data-reveal="up">
-          <p class="lead" data-en="A student in &lt;strong&gt;MMI (Multimedia and Internet Professions)&lt;/strong&gt;, I'm passionate about content creation and digital communication. I enjoy working on projects that combine ideas, messages and visuals, aiming to make communication clear, effective and consistent.">Étudiant en <strong>MMI (Métiers du Multimédia et de l'Internet)</strong>, je m'intéresse à la création de contenus et à la communication digitale. J'aime travailler sur des projets qui combinent idées, messages et visuels, avec l'objectif de rendre la communication claire, efficace et cohérente.</p>
-          <p data-en="Curious and creative, I'm steadily building my skills in &lt;strong&gt;communication strategy&lt;/strong&gt;, content design and teamwork.">Curieux et créatif, je développe progressivement mes compétences en <strong>stratégie de communication</strong>, en conception de contenus et en travail d'équipe.</p>
+      <div class="about-text">
+        <p class="about-big" data-reveal="up" data-en="My name is Aksel Chemin and I'm a third-year BUT MMI student in Blois, majoring in digital communication.">Je m'appelle Aksel Chemin et je suis en troisième année de BUT MMI à Blois, spécialisé en communication numérique.</p>
+        <p data-reveal="up" style="--i:1" data-en="I enjoy building a visual identity as much as designing an interface or editing a video. Music, cars and cinema are among my main inspirations.">J'aime autant travailler sur une identité visuelle que concevoir une interface ou monter une vidéo. La musique, l'automobile et le cinéma font partie de mes principales inspirations.</p>
+
+        <!-- Parcours (ancienne section : l'ancre #parcours est conservée) -->
+        <div class="about-block" id="parcours">
+          <h3 class="about-sub" data-en="Path">Parcours</h3>
+          <ol class="tl">
+            <li><span class="tl-date">2024</span><span class="tl-what" data-en="High school diploma, STI2D">Baccalauréat STI2D</span></li>
+            <li><span class="tl-date" data-en="Since 2024">Depuis 2024</span><span class="tl-what" data-en="BUT MMI in Blois">BUT MMI à Blois</span></li>
+            <li><span class="tl-date">2026</span><span class="tl-what"><span data-en="11-week internship at CERTeM, Tours">Stage de 11 semaines au CERTeM, à Tours</span><span class="tl-detail" data-en="Redesign of the ManRa interface and science-communication materials.">Refonte de l'interface ManRa et conception de supports de communication scientifique.</span><a class="link tl-link" href="projet.html?id=certem" data-slate="CERTeM"><span data-en="See the case study">Voir l'étude de cas</span> <span aria-hidden="true">↗</span></a></span></li>
+          </ol>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="panel insp-props">
-        <div class="panel-bar mono"><span class="id" data-en="Properties">Propriétés</span></div>
-        <dl class="props mono">
-          <div><dt data-en="Training">Formation</dt><dd data-en="BUT MMI — 3rd year">BUT MMI — 3ème année</dd></div>
-          <div><dt data-en="School">École</dt><dd>IUT · Blois</dd></div>
-          <div><dt data-en="Base">Base</dt><dd>Blois, FR — <span class="js-clock">--:--</span></dd></div>
-          <div><dt data-en="Projects">Projets</dt><dd data-en="40+ completed">40+ réalisés</dd></div>
-          <div><dt data-en="Status">Statut</dt><dd><span class="status" data-en="Available — end-of-studies internship">Disponible — stage de fin d'études</span></dd></div>
-        </dl>
-      </div>
-
-      <div class="panel insp-fx">
-        <div class="panel-bar mono"><span class="id" data-en="Software">Logiciel</span><span class="grow"></span><span data-en="7 effects">7 effets</span></div>
-        <ul class="fx">
-          <li><span class="mono">01</span>Figma</li>
-          <li><span class="mono">02</span>HTML / CSS / JS</li>
-          <li><span class="mono">03</span>After Effects</li>
-          <li><span class="mono">04</span>Photoshop</li>
-          <li><span class="mono">05</span>Premiere Pro</li>
-          <li><span class="mono">06</span>PHP / SQL</li>
-          <li><span class="mono">07</span>Motion Design</li>
+<!-- ══ DOMAINES (section à part, sous le profil ; ancre #expertises conservée) ══ -->
+<section class="section xp-section" id="expertises" data-seq="Domaines" data-seq-en="Fields" data-thumb="assets/figma/bloisgo/couverture-900.webp" aria-labelledby="xp-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 class="sec-title" id="xp-title" data-reveal="sweep" data-en="Fields">Domaines</h2>
+    </header>
+        <ul class="xp-list">
+          <li class="xp"><a class="xp-row" href="projet.html?f=graphisme" data-slate="Design graphique"><span class="xp-name" data-en="Graphic design">Design graphique</span><span class="xp-tags">Illustrator · Photoshop · InDesign</span><span class="xp-go" aria-hidden="true">↗</span></a></li>
+          <li class="xp"><a class="xp-row" href="projet.html?f=uiux" data-slate="UI/UX"><span class="xp-name" data-en="Interface design">Conception d'interfaces</span><span class="xp-tags">Figma · HTML · CSS · JavaScript</span><span class="xp-go" aria-hidden="true">↗</span></a></li>
+          <li class="xp"><a class="xp-row" href="projet.html?f=motion" data-slate="Vidéo et animation"><span class="xp-name" data-en="Video and animation">Vidéo et animation</span><span class="xp-tags">Premiere Pro · After Effects · DaVinci Resolve</span><span class="xp-go" aria-hidden="true">↗</span></a></li>
+          <li class="xp"><a class="xp-row" href="projet.html?f=communication" data-slate="Communication"><span class="xp-name" data-en="Digital communication">Communication numérique</span><span class="xp-tags" data-en="Strategy · Content · Project management">Stratégie · Contenus · Gestion de projet</span><span class="xp-go" aria-hidden="true">↗</span></a></li>
         </ul>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- ══ SEQ 03 — PARCOURS ══ -->
-<section class="section" id="parcours" data-seq="Parcours" data-seq-en="Journey" aria-labelledby="parcours-title">
+<!-- ══ LABORATOIRE ══
+     La table de travail : des éléments tirés de mes projets.
+     ✎ Pour ajouter un élément : copier un .pg et régler --x/--y (position en %), --r (rotation), --w (largeur). -->
+<section class="section play-section" id="playground" data-seq="Laboratoire" data-seq-en="Lab" data-thumb="assets/figma/bloisgo/mascotte-900.webp" aria-labelledby="play-title">
   <div class="wrap">
-    <header class="slate">
-      <div class="slate-meta mono"><span class="seq">SEQ 03</span><span data-en="Journey">Parcours</span></div>
-      <h2 class="slate-title h2" id="parcours-title" data-reveal="sweep">
-        <span class="line"><span data-en="My &lt;em&gt;path&lt;/em&gt;">Mon <em>chemin</em></span></span>
-      </h2>
-      <div class="slate-tc mono"><span data-tc-in>IN 00:00:00:00</span><span data-tc-out>OUT 00:00:00:00</span></div>
-    </header>
-
-    <div class="tl" data-origin="2023" data-reveal="trim">
-      <div class="tl-graph" aria-hidden="true">
-        <div class="tl-ruler mono"><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
-        <div class="tl-rows">
-          <div class="tl-row">
-            <span class="tl-row-label mono">V1 · <span data-en="Training">Formation</span></span>
-            <div class="tl-lane">
-              <span class="tl-clip" data-pair="ts1" style="--a:12;--b:18">Bac STI2D</span>
-              <span class="tl-clip" data-pair="ts2" data-to-now style="--a:20;--b:46">BUT MMI · IUT Blois</span>
-            </div>
-          </div>
-          <div class="tl-row">
-            <span class="tl-row-label mono">V2 · <span data-en="Experience">Expérience</span></span>
-            <div class="tl-lane">
-              <span class="tl-clip" data-pair="ts3" style="--a:39;--b:42">Certem+</span>
-              <span class="tl-clip is-future" data-pair="ts4" data-from-now style="--a:47;--b:56"><span data-en="Upcoming">À venir</span></span>
-            </div>
-          </div>
-          <span class="tl-now" style="--n:46"><span class="mono" data-en="Today">Aujourd'hui</span></span>
-        </div>
+    <header class="sec-head">
+      <h2 class="sec-title" id="play-title" data-reveal="sweep" data-en="Lab">Laboratoire</h2>
+      <p class="sec-side"><span class="hint-fine" data-en="Move the pieces around, click to enlarge.">Déplacez les éléments, cliquez pour agrandir.</span><span class="hint-touch" data-en="Swipe, tap to enlarge.">Faites défiler, touchez pour agrandir.</span></p>
+      <div class="play-ctl">
+        <button class="btn play-reset" type="button"><span class="roll" data-en="Tidy up">Ranger</span> <span class="arr" aria-hidden="true">↺</span></button>
       </div>
+    </header>
+  </div>
+  <div class="table" data-reveal="fade">
+    <!-- secret : caché sous le logo -->
+    <p class="pg-secret" aria-hidden="true" data-en="Well spotted.&lt;br&gt;Now type « 911 ».">Bien vu.<br>Maintenant, tapez « 911 ».</p>
 
-      <ol class="tl-cards">
-        <li class="tl-card" id="ts1" data-reveal="up" style="--i:0">
-          <span class="tl-year mono">2024</span>
-          <h3 class="tl-role" data-en="High school diploma&lt;br&gt;STI2D">Baccalauréat<br>STI2D</h3>
-          <span class="tl-place mono" data-en="High school · Dreux">Lycée · Dreux</span>
-          <p class="tl-desc" data-en="Design, web dev, communication and audiovisual. Real projects with real clients.">Design, dev web, com et audiovisuel. Projets réels avec clients vrais.</p>
-        </li>
-        <li class="tl-card is-now" id="ts2" data-reveal="up" style="--i:1">
-          <span class="tl-year mono" data-en="2024 — Present">2024 — À ce jour</span>
-          <h3 class="tl-role" data-en="BUT MMI&lt;br&gt;3rd year">BUT MMI<br>3ème année</h3>
-          <span class="tl-place mono">IUT · Blois</span>
-          <p class="tl-desc" data-en="Design, web dev, communication and audiovisual. Real projects with real clients.">Design, dev web, com et audiovisuel. Projets réels avec de vrais clients.</p>
-        </li>
-        <li class="tl-card" id="ts3" data-reveal="up" style="--i:2">
-          <span class="tl-year mono" data-en="April 2026 — June 2026">avril 2026 — juin 2026</span>
-          <h3 class="tl-role" data-en="Internship at&lt;br&gt; Certem+">Stage chez<br> Certem+</h3>
-          <span class="tl-place mono">Figma · Illustrator · Photoshop · HTML &amp; CSS</span>
-          <p class="tl-desc" data-en="Self-taught learning. First posters, photos and communication.">Apprentissage autonome. Premières affiches, photos et communication.</p>
-        </li>
-        <li class="tl-card" id="ts4" data-reveal="up" style="--i:3">
-          <span class="tl-year mono" data-en="Upcoming">À venir</span>
-          <h3 class="tl-role" data-en="End-of-studies&lt;br&gt;internship">Stage de<br>fin d&#39;études</h3>
-          <span class="tl-place mono" data-en="Agency · Creative startup">Agence · Startup créative</span>
-          <p class="tl-desc" data-en="Looking for a company to create and grow with a passionate team.">À la recherche d'une structure pour créer et grandir avec une équipe passionnée.</p>
-        </li>
-      </ol>
-    </div>
+    <button class="pg pg-plate" type="button" style="--x:3%;--y:8%;--r:-4deg;--w:13%" data-view="play" data-full="ak-logo.png" data-caption="Logo Ak. — identité personnelle" data-cursor="drag"><span class="tape" aria-hidden="true"></span><img src="assets/img/ak-logo-800.webp" alt="Logo Ak." width="800" height="800" loading="lazy" decoding="async"></button>
+    <figure class="pg pg-video" style="--x:20%;--y:6%;--r:2deg;--w:24%" data-cursor="drag"><span class="tape" aria-hidden="true"></span><video src="oeil motion design.mp4" poster="assets/posters/oeil-1.webp" muted loop playsinline preload="none" data-autoplay aria-label="Animation Œil" data-en-aria="Eye animation"></video></figure>
+    <button class="pg pg-phone" type="button" style="--x:50%;--y:5%;--r:-3deg;--w:10%" data-view="play" data-full="assets/figma/bloisgo/ecran-oeuvre.webp" data-caption="Blois Go — œuvre révélée" data-cursor="drag"><img src="assets/figma/bloisgo/ecran-oeuvre.webp" alt="Écran Blois Go : œuvre révélée" width="700" height="1600" loading="lazy" decoding="async"></button>
+    <button class="pg pg-board" type="button" style="--x:68%;--y:7%;--r:-2deg;--w:26%" data-view="play" data-full="assets/figma/bloisgo/mascotte.webp" data-caption="Blois Go — Spot, la mascotte" data-cursor="drag"><span class="tape" aria-hidden="true"></span><img src="assets/figma/bloisgo/mascotte-900.webp" alt="Planche de la mascotte Spot" width="900" height="528" loading="lazy" decoding="async"></button>
+
+    <button class="pg pg-board" type="button" style="--x:4%;--y:52%;--r:3deg;--w:26%" data-view="play" data-full="assets/figma/kendrick/album-damn.webp" data-caption="Kendrick Lamar × Uniqlo — chapitre DAMN." data-cursor="drag"><img src="assets/figma/kendrick/album-damn-900.webp" alt="Section DAMN. du site UT × Kendrick Lamar" width="900" height="519" loading="lazy" decoding="async"></button>
+    <figure class="pg pg-video" style="--x:36%;--y:55%;--r:-2deg;--w:20%" data-cursor="drag"><video src="Eye tracking.mp4" poster="assets/posters/eye-tracking-1.webp" muted loop playsinline preload="none" data-autoplay aria-label="Animation Eye Tracking" data-en-aria="Eye Tracking animation"></video></figure>
+    <button class="pg pg-phone" type="button" style="--x:62%;--y:46%;--r:4deg;--w:10%" data-view="play" data-full="assets/figma/kendrick/mobile-affiche.webp" data-caption="Kendrick Lamar × Uniqlo — mobile" data-cursor="drag"><img src="assets/figma/kendrick/mobile-affiche.webp" alt="Page mobile UT × Kendrick Lamar" width="375" height="780" loading="lazy" decoding="async"></button>
+    <button class="pg pg-illus" type="button" style="--x:79%;--y:56%;--r:4deg;--w:15%" data-view="play" data-full="assets/img/avatars-aplat.webp" data-caption="Avatars — style aplat" data-cursor="drag"><img src="assets/img/avatars-aplat.webp" alt="Quatre avatars illustrés, style aplat" width="661" height="655" loading="lazy" decoding="async"></button>
   </div>
 </section>
 
-<!-- ══ SEQ 04 — CONTACT (générique) ══ -->
-<section class="section" id="contact" data-seq="Contact" aria-labelledby="contact-title">
+<!-- ══ CONTACT ══ -->
+<section class="section contact-section" id="contact" data-seq="Contact" data-thumb="assets/img/ak-logo-800.webp" aria-labelledby="contact-title">
   <div class="wrap">
-    <header class="slate">
-      <div class="slate-meta mono"><span class="seq">SEQ 04</span><span data-en="Credits">Générique</span></div>
-      <div class="slate-title mono muted">[ 03 — Contact ]</div>
-      <div class="slate-tc mono"><span data-tc-in>IN 00:00:00:00</span><span data-tc-out>OUT 00:00:00:00</span></div>
-    </header>
+    <h2 class="contact-title" id="contact-title" data-reveal="sweep" data-en="Let's walk&lt;br&gt;part of the &lt;em&gt;way&lt;/em&gt;&lt;br&gt;together.">Faisons un bout<br>de <em>chemin</em><br>ensemble.</h2>
 
-    <div class="grid" style="row-gap:0">
-      <div class="credits-big">
-        <h2 class="h2" id="contact-title" data-reveal="sweep" data-en="Let's create&lt;br&gt;something&lt;br&gt;together?">On crée<br>quelque<br>chose ?</h2>
-      </div>
-      <div class="mail-row" data-reveal="up" style="--i:1">
+    <div class="contact-grid">
+      <div class="contact-mail" data-reveal="up">
         <a class="mail link" href="mailto:cheminaksel07@gmail.com">cheminaksel07@gmail.com</a>
-        <button class="btn copy" type="button" data-copy="cheminaksel07@gmail.com"><span class="copy-label" data-en="Copy">Copier</span></button>
+        <div class="contact-ctas" data-cv-slot>
+          <button class="btn copy" type="button" data-copy="cheminaksel07@gmail.com" data-cursor="copy"><span class="copy-label" data-en="Copy the address">Copier l'adresse</span></button>
+        </div>
+        <span class="copy-toast" role="status" aria-live="polite"></span>
       </div>
-      <nav class="socials" aria-label="Réseaux" data-en-aria="Socials" data-reveal="up" style="--i:2">
-        <a href="https://www.linkedin.com/in/akselchemin/" target="_blank" rel="noopener"><span class="mono" data-en="Socials">Réseaux</span><span>LinkedIn</span><span class="arr" aria-hidden="true">↗</span></a>
-        <a href="https://www.instagram.com/aksel.___/" target="_blank" rel="noopener"><span class="mono">&nbsp;</span><span>Instagram</span><span class="arr" aria-hidden="true">↗</span></a>
-        <a href="mailto:cheminaksel07@gmail.com"><span class="mono">E-mail</span><span>cheminaksel07@gmail.com</span><span class="arr" aria-hidden="true">↗</span></a>
-        <a href="tel:+33675347038"><span class="mono" data-en="Phone">Téléphone</span><span>06 75 34 70 38</span><span class="arr" aria-hidden="true">↗</span></a>
+      <nav class="socials" aria-label="Réseaux et coordonnées" data-en-aria="Socials and contact details" data-reveal="up" style="--i:1">
+        <a href="https://www.linkedin.com/in/akselchemin/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="arr" aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/aksel.___/" target="_blank" rel="noopener"><span>Instagram</span><span class="arr" aria-hidden="true">↗</span></a>
+        <a href="tel:+33675347038"><span>06 75 34 70 38</span><span class="arr" aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </div>
@@ -390,37 +332,33 @@
 
 </main>
 
-<!-- ══ FIN DE BOBINE ══ -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="credits mono">
-      <dl><dt data-en="Direction &amp; design">Réalisation &amp; design</dt><dd>Aksel Chemin</dd></dl>
-      <dl><dt data-en="Development">Développement</dt><dd data-en="Made by Aksel Chemin ✦">Fait par Aksel Chemin ✦</dd></dl>
-      <dl><dt data-en="Typefaces">Typographies</dt><dd>Inter Tight · IBM Plex Mono</dd></dl>
-      <dl><dt data-en="Base">Base</dt><dd>Blois, FR</dd></dl>
-    </div>
-    <div class="fin">
-      <span class="word">Aksel Chemin<i>.</i></span>
-    </div>
-    <div class="base-bar mono">
-      <span>© 2026 Aksel Chemin — Portfolio MMI</span>
-      <nav class="base-links" aria-label="Liens du pied de page" data-en-aria="Footer links">
-        <a class="link" href="mentions-legales.html" data-en="Legal notice">Mentions légales</a>
-        <a class="link" href="#top" data-en="Back to top ↑">Haut de page ↑</a>
-      </nav>
-      <span class="tc js-tc">00:00:00:00</span>
-    </div>
+<!-- ══ PIED DE PAGE ══ -->
+<footer class="footer foot-min">
+  <div class="wrap foot-row">
+    <a class="brand-mark foot-logo" href="#top" aria-label="Aksel Chemin — haut de page" data-en-aria="Aksel Chemin — top of page">Ak<i>.</i></a>
+    <span>© <span data-year>2026</span> Aksel Chemin</span>
+    <a class="link" href="mentions-legales.html" data-en="Legal notice">Mentions légales</a>
+    <a class="link to-top" href="#top"><span data-en="Back to top">Haut de page</span> <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 
-<!-- Dock timeline (desktop) -->
-<nav class="dock" aria-label="Timeline des séquences" data-en-aria="Sequence timeline">
-  <div class="dock-side mono"><span class="rec" aria-hidden="true"></span><span class="tc js-tc">00:00:00:00</span></div>
+<!-- Timeline (ordinateur) : une ligne, une tête de lecture, un timecode -->
+<nav class="dock" aria-label="Timeline des sections" data-en-aria="Section timeline">
+  <div class="dock-side mono"><span class="tc js-tc">00:00:00:00</span></div>
   <div class="dock-track"><span class="dock-head" aria-hidden="true"></span></div>
-  <div class="dock-side mono"><span class="shuttle js-shuttle" aria-hidden="true">❚❚</span><button class="lang-toggle" type="button">EN</button></div>
 </nav>
 
-<div class="cut" aria-hidden="true"><div class="cut-slate"><span class="mono" data-en="Cut to">Coupe —</span><span class="h4 cut-label"></span></div></div>
+<dialog class="viewer" id="viewer" aria-label="Visionneuse" data-en-aria="Viewer">
+  <div class="viewer-top mono"><span class="viewer-count">01 / 01</span><button class="viewer-close" type="button" data-en="Close ✕">Fermer ✕</button></div>
+  <div class="viewer-stage">
+    <img alt="">
+    <button class="viewer-nav prev" type="button" aria-label="Image précédente" data-en-aria="Previous image">←</button>
+    <button class="viewer-nav next" type="button" aria-label="Image suivante" data-en-aria="Next image">→</button>
+  </div>
+  <div class="viewer-bot mono"><span class="viewer-cap"></span></div>
+</dialog>
+
+<div class="cut" aria-hidden="true"><div class="cut-slate"><span class="h4 cut-label"></span></div></div>
 <div hidden>google-site-verification: googlea88955f452895fdf.html</div>
 </body>
 </html>

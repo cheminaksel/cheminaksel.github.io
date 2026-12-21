@@ -1,0 +1,19 @@
+# Notes et réglages locaux (jamais publiés sur le site)
+CLAUDE.md
+.claude/
+
+# Exports Figma bruts : seules les versions .webp optimisées sont publiées
+assets/figma/*/src/
+
+# Anciennes fiches ManRa (code machine interne visible) : non affichées, ne pas publier
+assets/figma/certem/manra-fiche-a*
+assets/figma/certem/manra-fiche-b*
+
+# The Banshee : pas de moi, ne pas publier
+assets/img/banshee-*
+the-banshee.png
+
+# Divers
+.DS_Store
+Thumbs.db
+desktop.ini

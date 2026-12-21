@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tous les projets — Aksel Chemin</title>
+<meta name="description" content="Index des réalisations d'Aksel Chemin : design graphique, UI/UX, développement web, communication et motion design.">
+<meta name="author" content="Aksel Chemin">
+<meta name="theme-color" content="#0E0D0B">
+<link rel="canonical" href="https://akselchemin.fr/projet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aksel Chemin — Portfolio">
+<meta property="og:title" content="Tous les projets — Aksel Chemin">
+<meta property="og:description" content="Design graphique, UI/UX, développement web, communication et motion design.">
+<meta property="og:url" content="https://akselchemin.fr/projet.html">
+<meta property="og:image" content="https://akselchemin.fr/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Syne+Mono&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/montage.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/project.css">
+<script>
+  document.documentElement.classList.add('js');
+  try { if (sessionStorage.getItem('ak-cut')) { document.documentElement.classList.add('is-entering'); sessionStorage.removeItem('ak-cut'); } } catch (e) {}
+</script>
+<script src="data/projects.js" defer></script>
+<script src="assets/js/project.js" defer></script>
+<script src="lang.js" defer></script>
+<script src="assets/js/montage.js" defer></script>
+</head>
+<body class="project-page">
+<a class="skip-link" href="#main" data-en="Skip to content">Aller au contenu</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Aksel Chemin — accueil" data-en-aria="Aksel Chemin — home">
+    <span class="brand-mark" aria-hidden="true">Ak<i>.</i></span>
+    <span class="brand-name">Aksel Chemin</span>
+  </a>
+  <nav class="nav" aria-label="Navigation principale" data-en-aria="Main navigation">
+    <ul class="nav-links">
+      <li><a href="index.html#projets" aria-current="page"><span class="roll" data-en="Work">Projets</span></a></li>
+      <li><a href="index.html#about"><span class="roll" data-en="About">À propos</span></a></li>
+      <li><a href="index.html#playground"><span class="roll" data-en="Lab">Laboratoire</span></a></li>
+      <li><a href="index.html#contact"><span class="roll">Contact</span></a></li>
+    </ul>
+    <button class="lang-toggle" type="button">EN</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </nav>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <ol>
+    <li><a href="index.html#projets"><span data-en="Work">Projets</span></a></li>
+    <li><a href="index.html#about"><span data-en="About">À propos</span></a></li>
+    <li><a href="index.html#playground"><span data-en="Lab">Laboratoire</span></a></li>
+    <li><a href="index.html#contact"><span>Contact</span></a></li>
+  </ol>
+</div>
+
+<main id="main" data-project-root>
+  <noscript>
+    <section class="section"><div class="wrap">
+      <h1 class="sec-title">Projets</h1>
+      <p>Cette page affiche les projets avec JavaScript. Sans JavaScript, retrouvez mes réalisations ici :</p>
+      <ul class="more-cats mono">
+        <li><a class="link" href="affiches-logos.html">Affiches &amp; logos</a></li>
+        <li><a class="link" href="developpement-web.html">Développement web</a></li>
+        <li><a class="link" href="medias.html">Motion design &amp; vidéo</a></li>
+      </ul>
+    </div></section>
+  </noscript>
+</main>
+
+<footer class="footer foot-min">
+  <div class="wrap foot-row">
+    <a class="brand-mark foot-logo" href="index.html" aria-label="Aksel Chemin — accueil" data-en-aria="Aksel Chemin — home">Ak<i>.</i></a>
+    <span>© <span data-year>2026</span> Aksel Chemin</span>
+    <a class="link" href="mentions-legales.html" data-en="Legal notice">Mentions légales</a>
+    <a class="link to-top" href="#main"><span data-en="Back to top">Haut de page</span> <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Timeline des sections" data-en-aria="Section timeline">
+  <div class="dock-side mono"><span class="tc js-tc">00:00:00:00</span></div>
+  <div class="dock-track"><span class="dock-head" aria-hidden="true"></span></div>
+</nav>
+
+<dialog class="viewer" id="viewer" aria-label="Visionneuse" data-en-aria="Viewer">
+  <div class="viewer-top mono"><span class="viewer-count">01 / 01</span><button class="viewer-close" type="button" data-en="Close ✕">Fermer ✕</button></div>
+  <div class="viewer-stage">
+    <img alt="">
+    <button class="viewer-nav prev" type="button" aria-label="Image précédente" data-en-aria="Previous image">←</button>
+    <button class="viewer-nav next" type="button" aria-label="Image suivante" data-en-aria="Next image">→</button>
+  </div>
+  <div class="viewer-bot mono"><span class="viewer-cap"></span></div>
+</dialog>
+
+<div class="cut" aria-hidden="true"><div class="cut-slate"><span class="h4 cut-label"></span></div></div>
+</body>
+</html>
