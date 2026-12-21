@@ -43,12 +43,12 @@ AK.site = {
 
   availability: {
     open: true,
-    fr: "À la recherche d'un stage de fin d'études",
-    en: 'Looking for an end-of-studies internship',
-    titleFr: "Stage de fin d'études",
-    titleEn: 'End-of-studies internship',
-    detailFr: "Recherche d'une agence ou d'un studio créatif · ouvert à la discussion",
-    detailEn: 'Looking for an agency or a creative studio · open to discussion'
+    fr: "À la recherche d'un stage de mars à juin",
+    en: 'Looking for an internship from March to June',
+    titleFr: "Stage de 12 à 15 semaines dès le 15 mars",
+    titleEn: '12 to 15-week internship from 15 March',
+    detailFr: "BUT MMI, 3e année · Blois, Orléans, Tours ou Paris · agence, studio ou entreprise",
+    detailEn: 'Third-year BUT MMI · Blois, Orléans, Tours or Paris · agency, studio or business'
   }
 };
 
@@ -345,11 +345,7 @@ AK.projects = [
     stage: 'concrete', bg: '#17130f',
     cover: 'assets/img/slamdunk-1600.webp', coverSmall: 'assets/img/slamdunk-900.webp', full: 'assets/img/slamdunk-1600.webp', ratio: '707 / 1000',
     alt: { fr: 'Affiche Nike × Slam Dunk', en: 'Nike × Slam Dunk poster' },
-    intro: { fr: "Une affiche personnelle qui fait se rencontrer Nike et le manga Slam Dunk : deux joueurs en plein duel, et le « Just Do It. » en tête d'affiche.", en: 'A personal poster where Nike meets the Slam Dunk manga: two players mid-duel, with “Just Do It.” as the headline.' },
-    chapters: [
-      { k: 'da', title: { fr: 'Composition', en: 'Composition' }, text: { fr: "Fond clair, illustration au centre, slogan court en haut et logo Slam Dunk en bas : l'affiche se lit de haut en bas, du message à l'action. Le rouge des maillots est la seule couleur franche, ce qui garde l'œil sur le duel.", en: 'Light background, illustration in the middle, a short slogan on top and the Slam Dunk logo at the bottom: the poster reads top to bottom, from message to action. The red of the jerseys is the only strong colour, which keeps the eye on the duel.' },
-        details: [{ x: 50, y: 10, fr: 'Slogan', en: 'Slogan' }, { x: 50, y: 52, fr: 'Le duel', en: 'The duel' }, { x: 50, y: 92, fr: 'Signature', en: 'Sign-off' }] }
-    ]
+    intro: { fr: "Une affiche personnelle qui fait se rencontrer Nike et le manga Slam Dunk : deux joueurs en plein duel, et le « Just Do It. » en tête d'affiche.", en: 'A personal poster where Nike meets the Slam Dunk manga: two players mid-duel, with “Just Do It.” as the headline.' }
   },
   {
     id: 'porsche-911', featured: 4,
@@ -362,11 +358,7 @@ AK.projects = [
     stage: 'gallery', bg: '#151515',
     cover: 'assets/img/porsche-1600.webp', coverSmall: 'assets/img/porsche-900.webp', full: 'assets/img/porsche-1600.webp', ratio: '707 / 1000',
     alt: { fr: 'Affiche Porsche 911', en: 'Porsche 911 poster' },
-    intro: { fr: "La Porsche 911 vue du dessus, traitée comme une page de catalogue : beaucoup de blanc, des bandes noires verticales et le « 911 » en très grand.", en: 'The Porsche 911 seen from above, treated like a catalogue page: plenty of white, vertical black stripes and a huge “911”.' },
-    chapters: [
-      { k: 'da', title: { fr: 'Composition', en: 'Composition' }, text: { fr: "Symétrie verticale, voiture centrée en vue zénithale, wordmark Porsche en tête et chiffres 911 en contour en pied d'affiche. La palette se limite au gris, au noir et à une touche de rouge, pour laisser parler la forme.", en: 'Vertical symmetry, car centred in top view, Porsche wordmark at the top and outlined 911 numerals at the bottom. The palette is limited to grey, black and a touch of red, to let the shape speak.' },
-        details: [{ x: 50, y: 5, fr: 'Wordmark', en: 'Wordmark' }, { x: 50, y: 44, fr: 'Vue zénithale', en: 'Top view' }, { x: 50, y: 90, fr: '911 en contour', en: 'Outlined 911' }] }
-    ]
+    intro: { fr: "La Porsche 911 vue du dessus, traitée comme une page de catalogue : beaucoup de blanc, des bandes noires verticales et le « 911 » en très grand.", en: 'The Porsche 911 seen from above, treated like a catalogue page: plenty of white, vertical black stripes and a huge “911”.' }
   },
   {
     id: 'max-verstappen', featured: 7,
@@ -379,11 +371,7 @@ AK.projects = [
     stage: 'magazine', bg: '#0d1022',
     cover: 'assets/img/verstappen-1600.webp', coverSmall: 'assets/img/verstappen-900.webp', full: 'assets/img/verstappen-1600.webp', ratio: '707 / 1000',
     alt: { fr: 'Affiche Max Verstappen', en: 'Max Verstappen poster' },
-    intro: { fr: "Une affiche consacrée à Max Verstappen : portrait en combinaison Red Bull, nom en rouge et monoplace en bas de page.", en: 'A poster about Max Verstappen: portrait in Red Bull overalls, name in red and the single-seater at the bottom.' },
-    chapters: [
-      { k: 'da', title: { fr: 'Composition', en: 'Composition' }, text: { fr: "Le portrait occupe le haut, le nom en capitales rouges fait la jonction avec la monoplace. Une citation et une signature ferment la composition sur fond blanc. Le contraste entre le bleu nuit, le rouge et le blanc donne la vitesse sans effet ajouté.", en: 'The portrait takes the top, the name in red capitals links it to the car. A quote and a signature close the layout on a white background. The contrast between navy, red and white suggests speed without added effects.' },
-        details: [{ x: 50, y: 28, fr: 'Portrait', en: 'Portrait' }, { x: 50, y: 63, fr: 'Nom + monoplace', en: 'Name + car' }, { x: 50, y: 90, fr: 'Citation', en: 'Quote' }] }
-    ]
+    intro: { fr: "Une affiche consacrée à Max Verstappen : portrait en combinaison Red Bull, nom en rouge et monoplace en bas de page.", en: 'A poster about Max Verstappen: portrait in Red Bull overalls, name in red and the single-seater at the bottom.' }
   },
   {
     id: 'rayan-cherki',
@@ -396,10 +384,7 @@ AK.projects = [
     stage: 'concrete', bg: '#0f1a24',
     cover: 'assets/img/cherki-1600.webp', coverSmall: 'assets/img/cherki-900.webp', full: 'assets/img/cherki-1600.webp', ratio: '707 / 1000',
     alt: { fr: 'Affiche Rayan Cherki — Manchester City', en: 'Rayan Cherki poster — Manchester City' },
-    intro: { fr: "Rayan Cherki sous le maillot de Manchester City : joueur détouré en pleine célébration, nom à la verticale et bleu ciel du club.", en: 'Rayan Cherki in the Manchester City shirt: cut-out player mid-celebration, vertical name and the club’s sky blue.' },
-    chapters: [
-      { k: 'da', title: { fr: 'Composition', en: 'Composition' }, text: { fr: "Le détourage du joueur porte toute l'affiche. Le nom posé à la verticale et les informations en périphérie laissent le centre libre ; le bleu ciel structure l'ensemble.", en: 'The player cut-out carries the whole poster. The vertical name and peripheral information keep the centre clear; sky blue structures everything.' } }
-    ]
+    intro: { fr: "Rayan Cherki sous le maillot de Manchester City : joueur détouré en pleine célébration, nom à la verticale et bleu ciel du club.", en: 'Rayan Cherki in the Manchester City shirt: cut-out player mid-celebration, vertical name and the club’s sky blue.' }
   },
   {
     id: 'ufo-street',
@@ -413,12 +398,7 @@ AK.projects = [
     stage: 'concrete', bg: '#0c1330',
     cover: 'assets/img/ufo-street-900.webp', coverSmall: 'assets/img/ufo-street-900.webp', full: 'ufo-street.jpg', ratio: '848 / 1200',
     alt: { fr: 'Affiche UFO Street', en: 'UFO Street poster' },
-    intro: { fr: "L'affiche de l'événement UFO Street du 11 avril 2025, réalisée dans le cadre d'une SAÉ à l'IUT de Blois.", en: 'The poster for the UFO Street event on 11 April 2025, made for a SAÉ (situated learning project) at IUT de Blois.' },
-    chapters: [
-      { k: 'context', title: { fr: 'Contexte', en: 'Context' }, text: { fr: "Projet pédagogique : communiquer sur un événement sportif de rue. L'affiche doit attirer l'œil de loin et donner la date, les horaires et le lieu sans effort.", en: 'An academic project: promoting a street sports event. The poster has to catch the eye from afar and give the date, times and place effortlessly.' } },
-      { k: 'da', title: { fr: 'Composition', en: 'Composition' }, text: { fr: "Un bleu franc, un joueur en plein dunk qui traverse le format, le titre en capitales en pied d'affiche et un bloc d'informations pratiques lisible d'un coup d'œil.", en: 'A bold blue, a player mid-dunk crossing the format, the title in capitals at the bottom and a block of practical information readable at a glance.' } }
-    ],
-    skills: { fr: ['Communication événementielle', "Hiérarchie de l'information", 'Composition'], en: ['Event communication', 'Information hierarchy', 'Composition'] }
+    intro: { fr: "L'affiche de l'événement sportif UFO Street du 11 avril 2025, réalisée dans le cadre d'une SAÉ à l'IUT de Blois.", en: 'The poster for the UFO Street sports event on 11 April 2025, made for a SAÉ (situated learning project) at IUT de Blois.' }
   },
 
   /* ══ WEB ═══════════════════════════════════════════════════════ */
@@ -431,12 +411,12 @@ AK.projects = [
     role: { fr: 'Intégration', en: 'Front-end integration' },
     tools: ['HTML5', 'CSS3', 'JavaScript'],
     bg: '#17140f',
-    cover: 'assets/posters/fondation-du-doute-1.webp', ratio: '1280 / 614', video: 'fondation-du-doute.mp4',
+    cover: 'assets/posters/fondation-du-doute-header.webp', coverSmall: 'assets/posters/fondation-du-doute-header-900.webp', ratio: '1888 / 906', video: 'fondation-du-doute.mp4',
     alt: { fr: 'Recréation du site de la Fondation du Doute', en: 'Recreation of the Fondation du Doute website' },
     intro: { fr: "La recréation fidèle du site de la Fondation du Doute à Blois, lieu d'art contemporain dédié à l'œuvre de Ben.", en: 'A faithful recreation of the website of the Fondation du Doute in Blois, a contemporary art venue dedicated to the work of Ben.' },
     chapters: [
       { k: 'context', title: { fr: 'Contexte', en: 'Context' }, text: { fr: "Exercice d'intégration : reproduire un site existant au plus près, en respectant sa charte graphique, puis l'adapter à tous les écrans.", en: 'An integration exercise: reproducing an existing website as closely as possible, respecting its brand guidelines, then adapting it to every screen.' },
-        media: [{ video: 'fondation-du-doute.mp4', poster: 'assets/posters/fondation-du-doute-1.webp', w: 1888, h: 906, frame: 'browser', size: 'full', cap: { fr: 'Démonstration — navigation dans le site', en: 'Demo — browsing the site' } }] },
+        media: [{ video: 'fondation-du-doute.mp4', poster: 'assets/posters/fondation-du-doute-header.webp', w: 1888, h: 906, frame: 'browser', size: 'full', cap: { fr: 'Démonstration — navigation dans le site', en: 'Demo — browsing the site' } }] },
       { k: 'da', title: { fr: 'Intégration', en: 'Integration' }, text: { fr: "Respect de la charte d'origine : typographie, tons beige et doré, grille éditoriale. Contenus dynamiques intégrés en JavaScript et adaptation responsive complète.", en: 'Faithful to the original guidelines: typography, beige and gold tones, editorial grid. Dynamic content in JavaScript and a fully responsive adaptation.' },
         media: [{ src: 'assets/posters/fondation-du-doute.webp', w: 1280, h: 614, frame: 'browser', size: 'half' }, { src: 'assets/posters/fondation-du-doute-2.webp', w: 1280, h: 614, frame: 'browser', size: 'half' }] }
     ],
@@ -452,7 +432,7 @@ AK.projects = [
     role: { fr: 'Design et intégration', en: 'Design and front-end' },
     tools: ['HTML5', 'CSS3', 'Flexbox', 'CSS Grid'],
     bg: '#14120d',
-    cover: 'assets/posters/elden-ring-cover.webp', ratio: '1280 / 611', video: 'elden-ring.mp4',
+    cover: 'assets/posters/elden-ring-header.webp', coverSmall: 'assets/posters/elden-ring-header-900.webp', ratio: '1920 / 916', video: 'elden-ring.mp4',
     alt: { fr: 'Site Elden Ring', en: 'Elden Ring website' },
     intro: { fr: "Un site thématique sur le jeu Elden Ring, réalisé entièrement en HTML et CSS.", en: 'A themed website about the game Elden Ring, built entirely in HTML and CSS.' },
     chapters: [

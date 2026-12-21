@@ -16,7 +16,7 @@
   const P = AK.projects.filter((p) => !p.draft);
   const CASES = P.filter((p) => !p.simple);   // les projets « simples » n'ont pas de page dédiée
   const q = new URLSearchParams(location.search);
-  const storedLang = (() => { try { return localStorage.getItem('ak_lang') || 'fr'; } catch (e) { return 'fr'; } })();
+  const storedLang = 'fr';   // bouton FR/EN retiré : le site reste en français
 
   /* ── petits outils ─────────────────────────────────────────── */
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

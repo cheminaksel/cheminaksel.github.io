@@ -110,7 +110,7 @@
     { src: 'TSA.mp4', poster: 'assets/posters/tsa.webp', name: 'TSA', at: 0, id: 'motion-tsa' },
     { src: 'oeil motion design.mp4', poster: 'assets/posters/oeil-1.webp', name: 'Œil', at: 0.4, id: 'motion-tsa' },
     { src: 'Eye tracking.mp4', poster: 'assets/posters/eye-tracking-1.webp', name: 'Eye tracking', at: 0, id: 'motion-tsa' },
-    { src: 'fondation-du-doute.mp4', poster: 'assets/posters/fondation-du-doute-1.webp', name: 'Fondation du Doute', at: 1, id: 'fondation-du-doute' },
+    { src: 'fondation-du-doute.mp4', poster: 'assets/posters/fondation-du-doute-header-900.webp', name: 'Fondation du Doute', at: 1, id: 'fondation-du-doute' },
     { src: 'cap-ciné.mp4', poster: 'assets/posters/cap-cine.webp', name: "Cap'Ciné", at: 2, id: 'cap-cine' }
   ];
   let clip = -1, reelTimer = null, reelOn = false;

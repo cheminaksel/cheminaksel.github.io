@@ -13,15 +13,14 @@
 <meta property="og:image" content="https://akselchemin.fr/web-app-manifest-512x512.png">
 <link rel="icon" type="image/png" href="web-app-manifest-512x512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Syne+Mono&family=Syne:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/montage.css?v=2026-12-21">
+<link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=2026-12-22">
+<link rel="stylesheet" href="assets/css/montage.css?v=2026-12-22">
 <script>
   document.documentElement.classList.add('js');
   try { if (sessionStorage.getItem('ak-cut')) { document.documentElement.classList.add('is-entering'); sessionStorage.removeItem('ak-cut'); } } catch (e) {}
 </script>
-<script src="lang.js?v=2026-12-21" defer></script>
+<script src="lang.js?v=2026-12-22" defer></script>
 <script src="assets/js/montage.js?v=2026-12-21" defer></script>
 </head>
 <body>
@@ -39,7 +38,6 @@
       <li><a href="index.html#playground"><span class="roll" data-en="Lab">Laboratoire</span></a></li>
       <li><a href="index.html#contact"><span class="roll">Contact</span></a></li>
     </ul>
-    <button class="lang-toggle" type="button">EN</button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </nav>
   <div class="progress" aria-hidden="true"><i></i></div>

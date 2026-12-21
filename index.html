@@ -17,19 +17,17 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://akselchemin.fr/assets/img/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Syne+Mono&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=2026-12-22">
 <link rel="preload" as="image" href="assets/img/slamdunk-900.webp" type="image/webp">
-<link rel="stylesheet" href="assets/css/montage.css?v=2026-12-21">
-<link rel="stylesheet" href="assets/css/home.css?v=2026-12-21b">
+<link rel="stylesheet" href="assets/css/montage.css?v=2026-12-22">
+<link rel="stylesheet" href="assets/css/home.css?v=2026-12-22">
 <script>
   document.documentElement.classList.add('js');
   try { if (sessionStorage.getItem('ak-cut')) { document.documentElement.classList.add('is-entering'); sessionStorage.removeItem('ak-cut'); } } catch (e) {}
@@ -67,16 +65,16 @@
       "@id": "https://akselchemin.fr/#site",
       "url": "https://akselchemin.fr/",
       "name": "Aksel Chemin — Portfolio",
-      "inLanguage": ["fr", "en"],
+      "inLanguage": "fr",
       "author": { "@id": "https://akselchemin.fr/#aksel" }
     }
   ]
 }
 </script>
-<script src="data/projects.js?v=2026-12-21" defer></script>
-<script src="lang.js?v=2026-12-21" defer></script>
+<script src="data/projects.js?v=2026-12-22" defer></script>
+<script src="lang.js?v=2026-12-22" defer></script>
 <script src="assets/js/montage.js?v=2026-12-21" defer></script>
-<script src="assets/js/home.js?v=2026-12-21b" defer></script>
+<script src="assets/js/home.js?v=2026-12-22" defer></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main" data-en="Skip to content">Aller au contenu</a>
@@ -102,7 +100,6 @@
       <li><a href="#playground"><span class="roll" data-en="Lab">Laboratoire</span></a></li>
       <li><a href="#contact"><span class="roll">Contact</span></a></li>
     </ul>
-    <button class="lang-toggle" type="button">EN</button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </nav>
   <div class="progress" aria-hidden="true"><i></i></div>
@@ -116,7 +113,7 @@
     <li><a href="#contact"><span>Contact</span></a></li>
   </ol>
   <div class="sheet-foot">
-    <span class="status" data-avail>À la recherche d'un stage de fin d'études</span>
+    <span class="status" data-avail data-en="Looking for an internship from March to June">À la recherche d'un stage de mars à juin</span>
   </div>
 </div>
 
@@ -146,7 +143,7 @@
         <!-- Penser : maquettes d'interfaces -->
         <a class="win w-1" href="projet.html?id=kendrick-uniqlo" tabindex="-1" data-cursor="view" data-slate="Kendrick Lamar × Uniqlo"><span class="win-bar"></span><img src="assets/figma/kendrick/boutique-fiche-900.webp" alt="" width="900" height="563" loading="lazy" decoding="async"></a>
         <a class="win w-2" href="projet.html?id=bloisgo" tabindex="-1" data-cursor="view" data-slate="Blois Go"><span class="win-bar"></span><img src="assets/figma/bloisgo/couverture-900.webp" alt="" width="900" height="563" loading="lazy" decoding="async"><video data-src="assets/video/bloisgo.mp4" data-start="2.8" muted loop playsinline preload="none" aria-hidden="true"></video></a>
-        <a class="win w-3" href="projet.html?id=fondation-du-doute" tabindex="-1" data-cursor="view" data-slate="Fondation du Doute"><span class="win-bar"></span><img src="assets/posters/fondation-du-doute-1.webp" alt="" width="1280" height="614" loading="lazy" decoding="async"></a>
+        <a class="win w-3" href="projet.html?id=fondation-du-doute" tabindex="-1" data-cursor="view" data-slate="Fondation du Doute"><span class="win-bar"></span><img src="assets/posters/fondation-du-doute-header-900.webp" alt="" width="900" height="432" loading="lazy" decoding="async"></a>
         <div class="ui-grid"></div>
 
         <!-- Raconter : bobine vidéo silencieuse -->
@@ -162,7 +159,7 @@
       <div class="hero-ctas" data-cv-slot>
         <a class="btn btn--solid" href="#projets"><span class="roll" data-en="Discover my work">Découvrir mes projets</span> <span class="arr down" aria-hidden="true">↘</span></a>
       </div>
-      <span class="status" data-avail>À la recherche d'un stage de fin d'études</span>
+      <span class="status" data-avail data-en="Looking for an internship from March to June">À la recherche d'un stage de mars à juin</span>
     </div>
   </div>
 </section>
@@ -220,7 +217,7 @@
       <a class="work w-06" href="projet.html?id=fondation-du-doute" data-cursor="play" data-tint="#1a160f" data-slate="Fondation du Doute">
         <figure class="work-media is-wide st-screen" data-reveal="rise" style="--i:1">
           <span class="st-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div class="work-img" data-slip="3"><img src="assets/posters/fondation-du-doute-1.webp" alt="Recréation du site de la Fondation du Doute" width="1280" height="614" loading="lazy" decoding="async"><video data-src="fondation-du-doute.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+          <div class="work-img" data-slip="3"><img src="assets/posters/fondation-du-doute-header-900.webp" alt="Recréation du site de la Fondation du Doute" width="900" height="432" loading="lazy" decoding="async"><video data-src="fondation-du-doute.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         </figure>
         <div class="work-meta"><h3 class="work-title"><span>Fondation du Doute</span></h3><span class="work-info" data-en="Website recreation">Recréation de site web</span></div>
       </a>
@@ -247,18 +244,8 @@
       </figure>
 
       <div class="about-text">
-        <p class="about-big" data-reveal="up" data-en="My name is Aksel Chemin and I'm a third-year BUT MMI student in Blois, majoring in digital communication.">Je m'appelle Aksel Chemin et je suis en troisième année de BUT MMI à Blois, spécialisé en communication numérique.</p>
-        <p data-reveal="up" style="--i:1" data-en="I enjoy building a visual identity as much as designing an interface or editing a video. Music, cars and cinema are among my main inspirations.">J'aime autant travailler sur une identité visuelle que concevoir une interface ou monter une vidéo. La musique, l'automobile et le cinéma font partie de mes principales inspirations.</p>
-
-        <!-- Parcours (ancienne section : l'ancre #parcours est conservée) -->
-        <div class="about-block" id="parcours">
-          <h3 class="about-sub" data-en="Path">Parcours</h3>
-          <ol class="tl">
-            <li><span class="tl-date">2024</span><span class="tl-what" data-en="High school diploma, STI2D">Baccalauréat STI2D</span></li>
-            <li><span class="tl-date" data-en="Since 2024">Depuis 2024</span><span class="tl-what" data-en="BUT MMI in Blois">BUT MMI à Blois</span></li>
-            <li><span class="tl-date">2026</span><span class="tl-what"><span data-en="11-week internship at CERTeM, Tours">Stage de 11 semaines au CERTeM, à Tours</span><span class="tl-detail" data-en="Redesign of the ManRa interface and science-communication materials.">Refonte de l'interface ManRa et conception de supports de communication scientifique.</span><a class="link tl-link" href="projet.html?id=certem" data-slate="CERTeM"><span data-en="See the case study">Voir l'étude de cas</span> <span aria-hidden="true">↗</span></a></span></li>
-          </ol>
-        </div>
+        <p class="about-big" data-reveal="up" data-en="I enjoy building a visual identity as much as designing an interface or editing a video.">J'aime autant construire une identité visuelle que concevoir une interface ou monter une vidéo.</p>
+        <p data-reveal="up" style="--i:1" data-en="I'm in my third year of a BUT MMI in Blois, specialising in digital communication. Music, cars and cinema are among my main inspirations.">Je suis en troisième année de BUT MMI à Blois, spécialisé en communication numérique. La musique, l'automobile et le cinéma font partie de mes principales inspirations.</p>
       </div>
     </div>
   </div>
@@ -276,6 +263,45 @@
           <li class="xp"><a class="xp-row" href="projet.html?f=motion" data-slate="Vidéo et animation"><span class="xp-name" data-en="Video and animation">Vidéo et animation</span><span class="xp-tags">Premiere Pro · After Effects · DaVinci Resolve</span><span class="xp-go" aria-hidden="true">↗</span></a></li>
           <li class="xp"><a class="xp-row" href="projet.html?f=communication" data-slate="Communication"><span class="xp-name" data-en="Digital communication">Communication numérique</span><span class="xp-tags" data-en="Strategy · Content · Project management">Stratégie · Contenus · Gestion de projet</span><span class="xp-go" aria-hidden="true">↗</span></a></li>
         </ul>
+  </div>
+</section>
+
+<!-- ══ PARCOURS (frise : les étapes reliées par une ligne) ══ -->
+<section class="section path-section" id="parcours" data-seq="Mon chemin" data-seq-en="My path" data-thumb="assets/figma/certem/kakemono-a-900.webp" aria-labelledby="path-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 class="sec-title" id="path-title" data-reveal="sweep" data-en="My &lt;em&gt;path&lt;/em&gt;">Mon <em>chemin</em></h2>
+    </header>
+    <ol class="path" data-reveal="path">
+      <li class="path-step" style="--i:0">
+        <span class="path-dot" aria-hidden="true"></span>
+        <span class="path-date">2024</span>
+        <h3 class="path-role" data-en="High school diploma, STI2D">Baccalauréat STI2D</h3>
+        <p class="path-place" data-en="High school, Dreux">Lycée, Dreux</p>
+      </li>
+      <li class="path-step" style="--i:1">
+        <span class="path-dot" aria-hidden="true"></span>
+        <span class="path-date" data-en="Since 2024">Depuis 2024</span>
+        <h3 class="path-role" data-en="BUT MMI, third year">BUT MMI, 3e année</h3>
+        <p class="path-place" data-en="IUT de Blois">IUT de Blois</p>
+      </li>
+      <li class="path-step" style="--i:2">
+        <span class="path-dot" aria-hidden="true"></span>
+        <span class="path-date">2026</span>
+        <h3 class="path-role" data-en="Internship at CERTeM">Stage au CERTeM</h3>
+        <p class="path-place" data-en="Tours · 11 weeks">Tours · 11 semaines</p>
+        <p class="path-detail" data-en="Redesign of the ManRa interface and science-communication materials.">Refonte de l'interface ManRa et supports de communication scientifique.</p>
+        <a class="link path-link" href="projet.html?id=certem" data-slate="CERTeM"><span data-en="See the case study">Voir l'étude de cas</span> <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="path-step is-next" style="--i:3">
+        <span class="path-dot" aria-hidden="true"></span>
+        <span class="path-date" data-en="From 15 March">Dès le 15 mars</span>
+        <h3 class="path-role" data-en="12 to 15-week internship">Stage de 12 à 15 semaines</h3>
+        <p class="path-place" data-en="Blois, Orléans, Tours or Paris">Blois, Orléans, Tours ou Paris</p>
+        <p class="path-detail" data-en="Open to any kind of company: agency, studio or business.">Ouvert à toutes les structures : agence, studio ou entreprise.</p>
+        <a class="link path-link" href="#contact"><span data-en="Get in touch">Me contacter</span> <span class="arr down" aria-hidden="true">↘</span></a>
+      </li>
+    </ol>
   </div>
 </section>
 

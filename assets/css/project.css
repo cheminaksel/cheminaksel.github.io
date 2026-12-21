@@ -253,7 +253,7 @@
 
 /* suivant */
 .cs-next{padding-block:clamp(3rem,2rem + 5vw,8rem);border-top:1px solid var(--line-2);background:var(--bg)}
-.next-big{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem 2rem;position:relative;padding-bottom:clamp(1.5rem,1rem + 2vw,3rem);border-bottom:1px solid var(--line-2)}
+.next-big{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem 2rem;position:relative;padding-bottom:clamp(1.5rem,1rem + 2vw,3rem);border-bottom:1px solid var(--line-2)}
 .next-big > .mono{grid-column:1 / -1;color:var(--fg-3)}
 .next-big strong{font-size:clamp(2.75rem,1rem + 7vw,9rem);font-weight:800;letter-spacing:-.055em;line-height:.88;transition:color var(--d-base)}
 .next-big:hover strong{color:var(--signal)}
@@ -299,6 +299,10 @@
   .j-step.is-on{padding-left:.9rem;background:var(--fg);color:var(--bg)}
   .mk-scroll,.size-half .mk-scroll{height:70svh}
   .next-thumb{display:none}
+  .next-big{column-gap:1rem}
+  .next-big > .mono{grid-column:1}
+  .next-big .arr{grid-column:2;grid-row:1;align-self:center}
+  .next-big strong{grid-column:1 / -1;font-size:min(2.75rem,9.5vw)}
   .cs-cur .mk-bar span{display:none}
 }
 @media (max-height:700px) and (min-width:1024px){

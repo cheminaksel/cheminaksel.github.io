@@ -9,15 +9,14 @@
 <meta name="theme-color" content="#0E0D0B">
 <link rel="icon" type="image/png" href="web-app-manifest-512x512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Syne+Mono&family=Syne:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/montage.css?v=2026-12-21">
+<link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=2026-12-22">
+<link rel="stylesheet" href="assets/css/montage.css?v=2026-12-22">
 <script>
   document.documentElement.classList.add('js');
   try { if (sessionStorage.getItem('ak-cut')) { document.documentElement.classList.add('is-entering'); sessionStorage.removeItem('ak-cut'); } } catch (e) {}
 </script>
-<script src="lang.js?v=2026-12-21" defer></script>
+<script src="lang.js?v=2026-12-22" defer></script>
 <script src="assets/js/montage.js?v=2026-12-21" defer></script>
 </head>
 <body>
@@ -35,7 +34,6 @@
       <li><a href="index.html#playground"><span class="roll" data-en="Lab">Laboratoire</span></a></li>
       <li><a href="index.html#contact"><span class="roll">Contact</span></a></li>
     </ul>
-    <button class="lang-toggle" type="button">EN</button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </nav>
   <div class="progress" aria-hidden="true"><i></i></div>
@@ -104,7 +102,7 @@
       <p data-en="Some projects presented (school assignments, briefs, client or fictional work) may involve third-party brands, logos or names, used here for portfolio and educational purposes only, with no commercial intent and no claim of affiliation with those brands.">Certains projets présentés (exercices scolaires, briefs, réalisations pour des clients ou fictives) peuvent faire intervenir des marques, logos ou noms tiers, utilisés ici uniquement à des fins de portfolio et pédagogiques, sans intention commerciale ni revendication d'affiliation avec ces marques.</p>
 
       <h2 id="legal-6" data-en="6. Personal data">6. Données personnelles</h2>
-      <p data-en="This site is static and does not use any server-side database or form processed by an external service. No personal data is collected automatically through browsing. The fonts are loaded from Google Fonts: to display them, your browser sends your IP address to Google.">Ce site est statique et ne dispose d'aucune base de données ni traitement de formulaire côté serveur. Aucune donnée personnelle n'est collectée automatiquement lors de la navigation. Les polices sont chargées depuis Google Fonts : pour les afficher, votre navigateur transmet votre adresse IP à Google.</p>
+      <p data-en="This site is static and does not use any server-side database or form processed by an external service. No personal data is collected automatically through browsing. The fonts are served directly by this site: no request is sent to a third-party service to display them.">Ce site est statique et ne dispose d'aucune base de données ni traitement de formulaire côté serveur. Aucune donnée personnelle n'est collectée automatiquement lors de la navigation. Les polices sont hébergées sur ce site : aucune requête n’est envoyée à un service tiers pour les afficher.</p>
       <p data-en="If you contact the publisher by e-mail, the information you send (name, e-mail address, message content) is used solely to process your request and is never transferred to third parties or used for commercial purposes.">Si vous contactez l'éditeur par e-mail, les informations transmises (nom, adresse e-mail, contenu du message) sont utilisées uniquement pour traiter votre demande et ne sont jamais cédées à des tiers ni utilisées à des fins commerciales.</p>
       <p data-en="In accordance with the GDPR (EU Regulation 2016/679) and the French Data Protection Act, you have the right to access, rectify, delete and object to the processing of data concerning you. To exercise this right, contact <a href=&quot;mailto:cheminaksel07@gmail.com&quot;>cheminaksel07@gmail.com</a>.">Conformément au RGPD (règlement UE 2016/679) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données vous concernant. Pour exercer ce droit, contactez <a href="mailto:cheminaksel07@gmail.com">cheminaksel07@gmail.com</a>.</p>
 
