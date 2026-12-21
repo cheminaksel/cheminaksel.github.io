@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Anciennes adresses du portfolio (ex. lien portfoliommi.fr « /Portfolio/ », toute casse) : retour à l'accueil.
+  if (/^\/portfolio(\/|\.html?)?$/i.test(location.pathname)) location.replace('/');
+</script>
 <title>Page introuvable — Aksel Chemin</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0E0D0B">
