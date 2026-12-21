@@ -274,7 +274,8 @@
   .cs-goals h3{margin-bottom:1rem}
   .cs-media.size-wide{grid-column:1 / -1}
   .cs-media.size-third,.cs-grid:has(.size-third:nth-child(4)) .size-third{grid-column:span 6}
-  .journey{grid-template-columns:1fr}
+  .journey{grid-template-columns:minmax(0,1fr)}
+  .j-side,.j-phones{min-width:0}
   .cs-num{grid-column:1 / span 2}
   .cs-ch-title{grid-column:3 / -1}
 }
@@ -294,7 +295,7 @@
   .j-ghost{display:none}
   .j-main{width:min(17rem,74%)}
   .j-steps{flex-direction:row;overflow-x:auto;border:0;gap:.4rem;scrollbar-width:none}
-  .j-step{flex:none;width:auto;font-size:var(--t-small);padding:.5rem .9rem;border:0;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-2)}
+  .j-step{flex:none;width:auto;white-space:nowrap;font-size:var(--t-small);padding:.5rem .9rem;border:0;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-2)}
   .j-step.is-on{padding-left:.9rem;background:var(--fg);color:var(--bg)}
   .mk-scroll,.size-half .mk-scroll{height:70svh}
   .next-thumb{display:none}
