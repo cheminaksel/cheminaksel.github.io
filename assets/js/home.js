@@ -82,11 +82,11 @@
   if (intro && doc.classList.contains('is-intro')) {
     let ended = false;
     const end = () => { if (ended) return; ended = true; release(); setTimeout(() => doc.classList.remove('is-intro'), 650); };
-    const t1 = setTimeout(end, 1150);                                         // le rideau se lève : le hero entre
+    const t1 = setTimeout(end, 2150);                                         // le rideau se lève : le hero entre
     const skip = () => { clearTimeout(t1); doc.classList.add('intro-skip'); release(); setTimeout(() => { ended = true; doc.classList.remove('is-intro'); }, 300); };
     intro.addEventListener('click', skip);
     addEventListener('keydown', function k(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { skip(); } removeEventListener('keydown', k); });
-    setTimeout(() => { release(); doc.classList.remove('is-intro'); }, 2600);   // filet de sécurité
+    setTimeout(() => { release(); doc.classList.remove('is-intro'); }, 3600);   // filet de sécurité
   } else release();
 
   /* ── 1. HERO : scène Créer / Penser / Raconter ──────────────── */
