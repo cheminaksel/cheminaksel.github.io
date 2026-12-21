@@ -209,10 +209,13 @@
       `<button type="button" class="f-btn" data-f="${f.id}" aria-pressed="${f.id === active}"><span data-en="${esc(f.en)}">${esc(f.fr)}</span></button>`).join('');
     const cards = CASES.map((p, i) => {
       const wide = ratioNum(p.ratio) > 1.25;
-      const vis = p.coverSmall || p.cover;
+      const vis = p.card || p.coverSmall || p.cover;
+      // plusieurs tailles : le navigateur prend la plus petite qui reste nette à la largeur de la carte
+      const sizes = i === 0 ? '(max-width: 640px) 100vw, 94vw' : (wide ? '(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 62vw' : '(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 32vw');
+      const set = p.cardSet ? ` srcset="${esc(p.cardSet)}" sizes="${sizes}"` : '';
       const clip = (p.film && p.film.src) || p.video;   // aperçu vidéo au survol
       const fig = vis
-        ? `<div class="idx-media${p.contain ? ' is-contain' : ''}" style="aspect-ratio:${wide ? '16 / 10' : '4 / 5'};${p.coverBg ? '--m-bg:' + p.coverBg : ''}"><img src="${esc(vis)}" alt="${esc(fr(p.alt))}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">${clip ? `<video data-src="${esc(clip)}"${p.film ? ' data-start="2.8"' : ''} muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}</div>`
+        ? `<div class="idx-media${p.contain ? ' is-contain' : ''}" style="aspect-ratio:${wide ? '16 / 10' : '4 / 5'};${p.coverBg ? '--m-bg:' + p.coverBg : ''}"><img src="${esc(vis)}"${set} alt="${esc(fr(p.alt))}" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">${clip ? `<video data-src="${esc(clip)}"${p.film ? ' data-start="2.8"' : ''} muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}</div>`
         : `<div class="idx-media idx-slate" style="aspect-ratio:${wide ? '16 / 10' : '4 / 5'}"><strong>${esc(titleOf(p, 'fr'))}</strong><span class="mono">${esc(fr(p.period) || '')}</span></div>`;
       const tag = p.simple ? 'div' : 'a';
       return `<${tag} class="idx-card${p.simple ? ' is-simple' : (wide ? ' is-wide' : '')}"${p.simple ? '' : ` href="${href(p)}"`} data-id="${p.id}" data-cats="${(p.filters || []).join(' ')}" ${p.simple ? '' : `data-cursor="${clip ? 'play' : 'view'}"`} data-slate="${esc(titleOf(p, 'fr'))}" style="--bg:${p.bg || '#0E0D0B'}">
@@ -269,8 +272,13 @@
         const on = f === 'all' || c.dataset.cats.split(' ').includes(f);
         c.classList.toggle('is-hidden', !on);
         c.hidden = !on;
+        c.classList.remove('is-lead');
         if (on) shown++;
       });
+      // la première carte visible s'étale sur toute la largeur ; les autres sont centrées
+      const lead = grid.querySelector('.idx-card:not([hidden])');
+      if (lead) lead.classList.add('is-lead');
+      grid.classList.toggle('is-sub', f !== 'all');
       const side = root.querySelector('.idx-side');
       if (side) side.hidden = !side.querySelector('.idx-card:not([hidden])');
       root.querySelector('.idx-empty').hidden = shown > 0;

@@ -24,8 +24,13 @@
 .idx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2rem,1rem + 2.5vw,4rem) var(--gutter);align-items:start}
 .idx-card{grid-column:span 4;display:block;position:relative}
 .idx-card.is-wide{grid-column:span 8}
-.idx-grid > .idx-card:first-child{grid-column:1 / -1}
-.idx-grid > .idx-card:first-child .idx-media{aspect-ratio:21 / 9!important}
+.idx-grid > .idx-card.is-lead{grid-column:1 / -1}
+.idx-grid > .idx-card.is-lead .idx-media{aspect-ratio:21 / 9!important}
+/* vue filtrée : cartes centrées (deux paysages ou trois portraits par ligne), sans trou à droite */
+.idx-grid.is-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(2rem,1rem + 2.5vw,4rem) var(--gutter)}
+.idx-grid.is-sub > .idx-card{flex:0 0 calc((100% - var(--gutter) * 2) / 3);min-width:0}
+.idx-grid.is-sub > .idx-card.is-wide{flex-basis:calc((100% - var(--gutter)) / 2)}
+.idx-grid.is-sub > .idx-card.is-lead{flex-basis:100%}
 .idx-card[hidden]{display:none}
 .idx-grid.is-filtering .idx-card:not([hidden]){animation:idx-in .7s var(--ease-out) both}
 .idx-grid.is-filtering .idx-card:nth-child(3n+2){animation-delay:60ms}
@@ -51,9 +56,12 @@
 
 @media (max-width:1023px){
   .idx-card,.idx-card.is-wide{grid-column:span 6}
+  .idx-grid.is-sub > .idx-card,.idx-grid.is-sub > .idx-card.is-wide{flex-basis:calc((100% - var(--gutter)) / 2)}
+  .idx-grid.is-sub > .idx-card.is-lead{flex-basis:100%}
 }
 @media (max-width:640px){
   .idx-card,.idx-card.is-wide{grid-column:1 / -1}
+  .idx-grid.is-sub > .idx-card,.idx-grid.is-sub > .idx-card.is-wide{flex-basis:100%}
   .idx-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad-x) * -1);padding-inline:var(--pad-x)}
   .idx-filters::-webkit-scrollbar{display:none}
   .f-btn{flex:none}

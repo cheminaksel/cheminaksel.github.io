@@ -71,7 +71,7 @@ AK.projects = [
     id: 'kendrick-uniqlo',
     featured: 1,
     title: 'Kendrick Lamar × Uniqlo',
-    filters: ['uiux', 'graphisme', 'communication'],
+    filters: ['uiux', 'graphisme'],
     kind: { fr: 'Concept e-commerce', en: 'E-commerce concept' },
     status: { fr: 'Concept fictif', en: 'Fictional concept' },
     year: '2026',
@@ -80,6 +80,7 @@ AK.projects = [
     bg: '#170d0c', accent: '#E3201B',
     film: { src: 'assets/video/kendrick-uniqlo.mp4', poster: 'assets/video/kendrick-uniqlo.webp' },
     cover: KD + 'collab-affiche.webp', coverSmall: KD + 'collab-affiche-900.webp', ratio: '1440 / 900',
+    cardSet: KD + 'collab-affiche-900.webp 900w, ' + KD + 'collab-affiche-1600.webp 1600w, ' + KD + 'collab-affiche.webp 2880w',
     alt: { fr: 'Maquette du site UT × Kendrick Lamar, page « La collab »', en: 'UT × Kendrick Lamar website mock-up, “The collab” page' },
     note: {
       fr: "Projet fictif. Cette collaboration n'existe pas : c'est une maquette de site. Uniqlo, Kendrick Lamar, les photos et les pochettes d'albums appartiennent à leurs propriétaires.",
@@ -187,6 +188,7 @@ AK.projects = [
     bg: '#0b1a20', accent: '#1FC8C8',
     film: { src: 'assets/video/bloisgo.mp4', poster: 'assets/video/bloisgo.webp' },
     cover: BG + 'couverture.webp', coverSmall: BG + 'couverture-900.webp', ratio: '1600 / 1000',
+    cardSet: BG + 'couverture-900.webp 900w, ' + BG + 'couverture-1600.webp 1600w, ' + BG + 'couverture.webp 2400w',
     alt: { fr: "Planche de couverture de Blois Go : logo, mascotte et écran d'accueil", en: 'Blois Go cover board: logo, mascot and home screen' },
     intro: {
       fr: "« Blois cache 10 œuvres. À toi de les attraper. » Blois Go est une application web de jeu en réalité augmentée pour redécouvrir Blois et la collection Fluxus de la Fondation du Doute.",
@@ -292,6 +294,8 @@ AK.projects = [
     bg: '#0d1522', accent: '#2f6fd6',
     stage: 'hall',
     cover: 'assets/figma/certem/kakemono-a.webp', coverSmall: 'assets/figma/certem/kakemono-a-900.webp', ratio: '1041 / 2600',
+    // vignette de l'index : les deux kakémonos entiers côte à côte
+    card: 'assets/figma/certem/kakemonos-duo-900.webp', cardSet: 'assets/figma/certem/kakemonos-duo-900.webp 900w, assets/figma/certem/kakemonos-duo.webp 2282w',
     alt: { fr: 'Kakémono du CERTeM : plateforme technologique d’innovation en microélectronique', en: 'CERTeM roll-up banner: technology innovation platform in microelectronics' },
     intro: {
       fr: "Onze semaines de stage au CERTeM, à Tours. Deux missions : la refonte de l'interface ManRa, puis des kakémonos de communication scientifique, de la conception jusqu'à l'impression.",
@@ -344,6 +348,7 @@ AK.projects = [
     tools: ['Illustrator', 'Photoshop'],
     stage: 'concrete', bg: '#17130f',
     cover: 'assets/img/slamdunk-1600.webp', coverSmall: 'assets/img/slamdunk-900.webp', full: 'assets/img/slamdunk-1600.webp', ratio: '707 / 1000',
+    cardSet: 'assets/img/slamdunk-900.webp 900w, assets/img/slamdunk-1600.webp 1600w',
     alt: { fr: 'Affiche Nike × Slam Dunk', en: 'Nike × Slam Dunk poster' },
     intro: { fr: "Une affiche personnelle qui fait se rencontrer Nike et le manga Slam Dunk : deux joueurs en plein duel, et le « Just Do It. » en tête d'affiche.", en: 'A personal poster where Nike meets the Slam Dunk manga: two players mid-duel, with “Just Do It.” as the headline.' }
   },
@@ -357,6 +362,7 @@ AK.projects = [
     tools: ['Illustrator', 'Photoshop'],
     stage: 'gallery', bg: '#151515',
     cover: 'assets/img/porsche-1600.webp', coverSmall: 'assets/img/porsche-900.webp', full: 'assets/img/porsche-1600.webp', ratio: '707 / 1000',
+    cardSet: 'assets/img/porsche-900.webp 900w, assets/img/porsche-1600.webp 1600w',
     alt: { fr: 'Affiche Porsche 911', en: 'Porsche 911 poster' },
     intro: { fr: "La Porsche 911 vue du dessus, traitée comme une page de catalogue : beaucoup de blanc, des bandes noires verticales et le « 911 » en très grand.", en: 'The Porsche 911 seen from above, treated like a catalogue page: plenty of white, vertical black stripes and a huge “911”.' }
   },
@@ -370,6 +376,7 @@ AK.projects = [
     tools: ['Photoshop', 'Illustrator'],
     stage: 'magazine', bg: '#0d1022',
     cover: 'assets/img/verstappen-1600.webp', coverSmall: 'assets/img/verstappen-900.webp', full: 'assets/img/verstappen-1600.webp', ratio: '707 / 1000',
+    cardSet: 'assets/img/verstappen-900.webp 900w, assets/img/verstappen-1600.webp 1600w',
     alt: { fr: 'Affiche Max Verstappen', en: 'Max Verstappen poster' },
     intro: { fr: "Une affiche consacrée à Max Verstappen : portrait en combinaison Red Bull, nom en rouge et monoplace en bas de page.", en: 'A poster about Max Verstappen: portrait in Red Bull overalls, name in red and the single-seater at the bottom.' }
   },
@@ -383,6 +390,7 @@ AK.projects = [
     tools: ['Photoshop', 'Illustrator'],
     stage: 'concrete', bg: '#0f1a24',
     cover: 'assets/img/cherki-1600.webp', coverSmall: 'assets/img/cherki-900.webp', full: 'assets/img/cherki-1600.webp', ratio: '707 / 1000',
+    cardSet: 'assets/img/cherki-900.webp 900w, assets/img/cherki-1600.webp 1600w',
     alt: { fr: 'Affiche Rayan Cherki — Manchester City', en: 'Rayan Cherki poster — Manchester City' },
     intro: { fr: "Rayan Cherki sous le maillot de Manchester City : joueur détouré en pleine célébration, nom à la verticale et bleu ciel du club.", en: 'Rayan Cherki in the Manchester City shirt: cut-out player mid-celebration, vertical name and the club’s sky blue.' }
   },
@@ -405,13 +413,14 @@ AK.projects = [
   {
     id: 'fondation-du-doute', featured: 6,
     title: 'Fondation du Doute',
-    filters: ['web', 'uiux'],
+    filters: ['web'],
     kind: { fr: 'Recréation de site web', en: 'Website recreation' },
     status: { fr: 'Projet pédagogique', en: 'Academic project' },
     role: { fr: 'Intégration', en: 'Front-end integration' },
     tools: ['HTML5', 'CSS3', 'JavaScript'],
     bg: '#17140f',
     cover: 'assets/posters/fondation-du-doute-header.webp', coverSmall: 'assets/posters/fondation-du-doute-header-900.webp', ratio: '1888 / 906', video: 'fondation-du-doute.mp4',
+    cardSet: 'assets/posters/fondation-du-doute-header-900.webp 900w, assets/posters/fondation-du-doute-header.webp 1888w',
     alt: { fr: 'Recréation du site de la Fondation du Doute', en: 'Recreation of the Fondation du Doute website' },
     intro: { fr: "La recréation fidèle du site de la Fondation du Doute à Blois, lieu d'art contemporain dédié à l'œuvre de Ben.", en: 'A faithful recreation of the website of the Fondation du Doute in Blois, a contemporary art venue dedicated to the work of Ben.' },
     chapters: [
@@ -433,6 +442,7 @@ AK.projects = [
     tools: ['HTML5', 'CSS3', 'Flexbox', 'CSS Grid'],
     bg: '#14120d',
     cover: 'assets/posters/elden-ring-header.webp', coverSmall: 'assets/posters/elden-ring-header-900.webp', ratio: '1920 / 916', video: 'elden-ring.mp4',
+    cardSet: 'assets/posters/elden-ring-header-900.webp 900w, assets/posters/elden-ring-header.webp 1920w',
     alt: { fr: 'Site Elden Ring', en: 'Elden Ring website' },
     intro: { fr: "Un site thématique sur le jeu Elden Ring, réalisé entièrement en HTML et CSS.", en: 'A themed website about the game Elden Ring, built entirely in HTML and CSS.' },
     chapters: [
@@ -503,6 +513,7 @@ AK.projects = [
     tools: ['Illustrator'],
     bg: '#0E0D0B',
     cover: 'assets/img/logo-ak-cover-900.webp', full: 'assets/img/logo-ak-cover.webp', ratio: '16 / 10',
+    cardSet: 'assets/img/logo-ak-cover-900.webp 900w, assets/img/logo-ak-cover.webp 2000w',
     alt: { fr: 'Logo Ak. orange sur fond noir', en: 'Orange Ak. logo on black' },
     intro: { fr: "Mon logo personnel « Ak. », construit à partir de mes initiales. Autour de lui, j'ai posé une identité simple : trois couleurs, trois typographies et quelques règles d'usage.", en: 'My personal “Ak.” logo, built from my initials. Around it I set a simple identity: three colours, three typefaces and a few usage rules.' },
     chapters: [
